@@ -10,11 +10,16 @@
 <body>
     
     
-    <form method="post" th:action="@{/new-member}" th:object="${newMember}">
-        <input type="text" name="username" placeholder="Input username..." th:field="*{name}">
-        <input type="text" name="email" placeholder="Input email..." th:field="*{email}">
-        <button type="submit">Add User</button>
-    </form>
+        <form id="addMemberForm" method="post" th:action="@{/members}">
+            <input type="text" name="name" placeholder="Input username...">
+            <input type="text" name="email" placeholder="Input email...">
+            <input type="text" name="ssn" placeholder="Personnummer (SSN)">
+            
+            <!-- Hårdkodad login för testning TODO: TA BORT NÄR SYSTEMET ÄR KLART -->
+            <input type="hidden" name="firebaseEmail" th:value="${firebaseEmail}"> 
+            <input type="hidden" name="firebasePassword" th:value="${firebasePassword}">
+            <button type="submit">Add User</button>
+        </form>
 <ul>
     <li th:each="member : ${members}"><span th:text="${member.name}"></span> :: <span th:text="${member.email}"></span></li>
 </ul>
