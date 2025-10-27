@@ -1,5 +1,8 @@
 package se.holyfivr.reg.registry;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -8,9 +11,19 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class ListController {
 
-    @GetMapping("/?")
+    private static List<Member> members = new ArrayList<>();
+
+    static {
+        members.add(new Member("Joel", "Joel@template.list"));
+        members.add(new Member("Jonna", "Jonna@template.list"));
+        members.add(new Member("Arvid", "Arvid@template.list"));
+    }
+
+
+    @GetMapping("/list")
     public String getMember(Model model) {
-        return "?";
+        model.addAttribute("members", members);
+        return "list";
     }
     
 
