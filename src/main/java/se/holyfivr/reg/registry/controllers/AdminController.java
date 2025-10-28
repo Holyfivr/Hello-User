@@ -76,13 +76,8 @@ public class AdminController {
             System.err.println("Error adding member: " + e.getMessage());
         }
 
-        return "admin";
+        return "redirect:/admin";
     }
-
-
-
-
-
 
 
     // KANSKE TILLFÄLLIG ? GÖR SÅ LISTAN KAN VISAS ÄVEN PÅ ADMIN SIDAN TODO: TA BORT???

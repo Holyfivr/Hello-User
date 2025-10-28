@@ -55,6 +55,7 @@ public class ListController {
         model.addAttribute("firebaseEmail", adminEmail); // TODO: Ta bort när testat klart
         model.addAttribute("firebasePassword", adminPassword); // TODO: Ta bort när testat klart
         model.addAttribute("members", membersList); // Lägger till listan av medlemmar i modellen för att kunna användas i list.html
+        
         return "list";
     }
 }

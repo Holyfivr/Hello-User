@@ -1,51 +1,227 @@
+/* Bakgrundsfärg på header i tabellen */
 .theader {
     background: rgb(113, 113, 148) !important;
+    text-align: center !important;
 }
 
-td {
-    background-color: green;
-}
-
+/* Färgschema för ett mindre klottrigt css dokument */
 :root {
-   
     --main-bg: #ffffff;
     --secondary-bg: #f8f9fa;
     --primary-color: #acacac;
     --secondary-color: #6c757d;
 }
-.nav-item {
-    color: var(--primary-color) !important;
-    
-}
-.nav-item:hover {
-    color: var(--secondary-color) !important;
-}
 
-.nav-link {
-    display: block;
-    padding: var(--bs-nav-link-padding-y) var(--bs-nav-link-padding-x);
-    font-size: var(--bs-nav-link-font-size);
-    font-weight: var(--bs-nav-link-font-weight);
-    color: var(--primary-color) !important;
-    text-decoration: none;
-    background: 0 0;
-    border: 0;
-    transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out
-}
-
-.navbar {
-    box-shadow: 0 4px 8px 0 rgba(0,0,0,1) !important;
-    
-}
-
+/* Iframe settings */
 #mainframe {
     width: 100%;
     height: 80vh;
-    margin-top: -1.5rem;
+    z-index: 10 !important;
 }
 
-#title {
-    margin-top: 0.5rem;
-    margin-bottom: -1rem;
-    text-align: center;
+/* Font för länkar */
+.quicksand-nav-bold {
+    top: 0;
+    left: 0;
+    padding-left: 1rem;
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
+}
+.quicksand-nav-bold:hover {
+    color: #000;
+    transform: scale(1.01);
+    text-shadow: 2px 2px 2px var(--color-primary);
+}
+
+
+/* Sidebar settings nedanför */
+.sidebar-title {
+    position: fixed;
+    top: 0.4rem;
+    margin-left: 1rem;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}
+.sidebar-title:hover {
+    color: #000;
+    transform: scale(1.01);
+    text-shadow: 2px 2px 2px var(--color-primary);
+}
+
+/* Länkar i sidebar */
+.sidebar-link {
+    z-index: 1;
+    display: block;
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: background-color 0.3s, color 0.3s, ease-in-out 0.2s;
+    margin-left: 1rem;
+}
+/* div som länkar ligger i. Används för att underlätta animationer och positionering på länkarna i förhållande till sidebaren*/
+.sidebar-links {
+    display: flex;
+    flex-direction: row;
+    position: absolute;
+
+    opacity: 0;
+    right: 1rem;
+    transform: translateX(-10px);
+    transition:
+        opacity 0.4s ease,
+        width 0.5s ease,
+        height 0.5s ease,
+        padding 0.3s ease,
+        border-radius 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+
+    pointer-events: none;
+}
+/* properties som sidebar-links diven har när sidebaren är öppnad*/
+.sidebar-links-open {
+    opacity: 1;
+    right: 1rem;
+    transform: translateX(0);
+    transition:
+        opacity 0.4s ease,
+        width 0.5s ease,
+        height 0.5s ease,
+        padding 0.3s ease,
+        border-radius 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+
+    pointer-events: auto;
+}
+/* Huvud sidebar stil */
+.sidebar {
+    display: flex;
+    position: fixed;
+    height: 2.5rem;
+    padding-right: 1rem;
+    width: 10rem;
+    background: #6c757d;
+    z-index: 1 !important;
+    border-radius: 0 0 10px 0;
+    box-shadow: 2px 2px 6px var(--color-primary) !important;
+    transition:
+        width 0.5s ease,
+        height 0.5s ease,
+        padding 0.3s ease,
+        border-radius 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+
+}
+/* properties som sidebaren har när den är öppnad*/
+.sidebar-open {
+    flex-direction: column;
+    height: 2.5rem;
+    width: 25rem;
+
+    box-shadow: 4px 4px 12px var(--color-primary) !important;
+    transition:
+        width 0.5s ease,
+        height 0.5s ease,
+        padding 0.3s ease,
+        border-radius 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* Media query för mindre skärmar */
+@media (max-width: 400px) {
+
+    /* Justera positionen för toggle-knappen */
+    .toggle-btn {
+        position: absolute;
+        top: 0.4rem;
+        right: 0.5rem;
+        left: auto !important;
+    }
+
+    /* Justera så att bredden på sidebar täcker skärmen, samt att den expanderar neråt istället för sidleds */
+    .sidebar {
+        position: relative;
+        flex-direction: column;
+        height: 2.5rem;
+        width: 100%;
+        border-radius: 0px;
+    }
+    .sidebar-open {
+        position: relative;
+        flex-direction: column;
+        height: 8rem;
+        width: 100%;
+        border-radius: 0px;
+    }
+
+    /* Samma som ovan, men för själva länk-diven */
+    .sidebar-links {
+        width: 100%;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(-10px);
+        justify-content: center;
+        bottom: 1rem;
+        flex-direction: column;
+        transition:
+            opacity 0.4s ease,
+            width 0.5s ease,
+            height 0.5s ease,
+            padding 0.3s ease,
+            border-radius 0.3s ease,
+            box-shadow 0.3s ease,
+            transform 0.3s ease;
+        pointer-events: none;
+    }
+    .sidebar-links-open {
+        width: 100%;
+        text-align: center;
+        opacity: 1;
+        transform: translateY(0);
+        justify-content: center;
+        bottom: 1rem;
+        flex-direction: column;
+        transition:
+            opacity 0.4s ease,
+            width 0.5s ease,
+            height 0.5s ease,
+            padding 0.3s ease,
+            border-radius 0.3s ease,
+            box-shadow 0.3s ease,
+            transform 0.3s ease;
+        pointer-events: auto;
+    }
+
+}
+
+/* Knapp som expanderar menyn */
+.toggle-btn {
+    position: absolute;
+    top: 0.4rem;
+    left: 7.5rem;
+    background: rgb(255, 255, 255, 0.0);
+    border: none;
+    cursor: pointer;
+    border-radius: 10%;
+    z-index: 10;
+    transition: transform 0.3s ease;
+    height: 1rem !important;
+    width: 1.5rem;
+}
+.toggle-btn:hover {
+    transform: scale(1.2);
+    text-shadow: 2px 2px 3px var(--color-primary);
+}
+
+/* Stil för ikonen i toggle-knappen */
+.material-symbols-outlined {
+    margin-left: -0.4rem !important;
+    background-color: var(--secondary-color) !important;
+    border: 1px solid black;
+    border-radius: 3px;
 }
