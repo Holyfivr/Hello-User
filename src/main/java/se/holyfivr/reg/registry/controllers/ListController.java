@@ -2,55 +2,59 @@ package se.holyfivr.reg.registry.controllers;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.client.RestTemplate;
 
 import se.holyfivr.reg.registry.Member;
 
-
-
-
 @Controller
 public class ListController {
+    private static final String DATABASE_URL = "https://member-registry-default-rtdb.europe-west1.firebasedatabase.app/members.json";
+    private static final RestTemplate HTTP = new RestTemplate();
 
     @Value("${firebase.adminEmail}")
     private String adminEmail; // Läser in hårdkodad mail ifrån local fil som ej kan pushas till GitHub
 
-    //TODO: ta bort när testat klart
+    // TODO: ta bort när testat klart
 
     @Value("${firebase.adminPassword}")
     private String adminPassword; // Läser in hårdkodat lösenord ifrån local fil som ej kan pushas till GitHub
 
-
-
-    private static List<Member> members = new ArrayList<>();
-
-    // TestLista TODO: TA BORT NÄR KLAR
-    static {
-        members.add(new Member("Joel", "Joel@template.list"));
-        members.add(new Member("Jonna", "Jonna@template.list"));
-        members.add(new Member("Arvid", "Arvid@template.list"));
-    }
-
-    @PostMapping("/new-member")
-    public String newMember(@RequestParam("name") String name, @RequestParam("email") String email) {
-        members.add(new Member(name, email));
-        return "redirect:/list";
-    }
     
+    @GetMapping("/list") 
+    public String listMembers(Model model) { // metod för att lista medlemmar
 
-    @GetMapping("/list")
-    public String getMember(Model model) {
+        List<Member> membersList = new ArrayList<>(); // Lista för att lagra hämtade medlemmar i
+
+        try {
+            @SuppressWarnings("unchecked")
+            Map<String, Object> response = HTTP.getForObject(DATABASE_URL, Map.class); // Hämtar medlemmar från firebase databasen
+
+            if (response != null) {                                                   // Kollar så att svaret inte är null
+                for (Map.Entry<String, Object> member : response.entrySet()) {        // Loopar igenom varje medlem i svaret
+                    Object value = member.getValue();                                // Hämtar värdet för varje medlem
+                    if (value instanceof Map) {
+                        @SuppressWarnings("unchecked")
+                        Map<String, Object> memberMap = (Map<String, Object>) value;                          // Castar värdet till en map
+                        String ssn = memberMap.getOrDefault("ssn", member.getKey()).toString();           // Hämtar personnummer eller använder nyckeln som fallback
+                        String name = memberMap.getOrDefault("name", "").toString();       // Hämtar namn
+                        String email = memberMap.getOrDefault("email", "").toString();    // Hämtar email
+                        membersList.add(new Member(ssn, name, email));                            // Lägger till medlemmen i listan
+                    }
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("Error reading members: " + e.getMessage());
+        }
+
         model.addAttribute("firebaseEmail", adminEmail); // TODO: Ta bort när testat klart
-        model.addAttribute("firebasePassword", adminPassword); //TODO: Ta bort när testat klart
-        model.addAttribute("members", members);
-        model.addAttribute("newMember", new Member(null, null));
+        model.addAttribute("firebasePassword", adminPassword); // TODO: Ta bort när testat klart
+        model.addAttribute("members", membersList); // Lägger till listan av medlemmar i modellen för att kunna användas i list.html
         return "list";
     }
-
 }
