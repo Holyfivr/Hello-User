@@ -1,56 +1,69 @@
 <!DOCTYPE html>
 <html lang="en" xmlns="http://www.thymeleaf.org">
 <head>
-    <title>User List</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="script.js" defer></script>
-    <link rel="stylesheet" href="styles.css">
-    <script src="admin.js" defer></script>
-    <!-- Bootstrap CSS and JS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
+    <title>The Order of the Black Hand — Admin</title>
+
+    <link rel="stylesheet" href="/styles.css">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Kumar+One+Outline&family=MedievalSharp&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+
 </head>
 <body>
-    
-    
-        <!-- Formulär för att lägga till ny medlem -->
-        <form id="addMemberForm" method="post" th:action="@{/admin}">
-            <input type="text" name="name" placeholder="Input hero name...">
-            <input type="text" name="heroClass" placeholder="Input hero class...">
-            <input type="text" name="experience" placeholder="Input hero experience...">
-            
-            <!-- Hårdkodad login för testning TODO: TA BORT NÄR SYSTEMET ÄR KLART -->
-            <input type="hidden" name="firebaseEmail" th:value="${firebaseEmail}"> 
-            <input type="hidden" name="firebasePassword" th:value="${firebasePassword}">
-            <button type="submit">Add User</button>
-        </form>
+    <div class="content-container">
+        <div class="listcontainer">
+            <!-- Header ligger nu ovanpå pergamentet -->
+            <div class="adminheader">
+                <form id="addMemberForm" method="post" th:action="@{/admin}" class="add-member-form">
+                    <input class="form-control form-control-sm memberform" type="text" name="name" placeholder="Hero name..." required>
+                    <input class="form-control form-control-sm memberform" type="text" name="heroClass" placeholder="Hero class..." required>
+                    <input class="form-control form-control-sm memberform" type="text" name="experience" placeholder="Experience..." required>
+                    <input type="hidden" name="firebaseEmail" th:value="${firebaseEmail}">
+                    <input type="hidden" name="firebasePassword" th:value="${firebasePassword}">
+                    <button type="submit" class="btn btn-primary btn-sm">Add</button>
+                </form>
 
-        <!-- enkel bootstrap tabell för att visa listmedlemmar (samma som i list.html )-->
-    <table class="table table-striped table-dark centered-table">
-        <thead>
-            <td class="theader">Name</td>
-            <td class="theader">Hero Class</td>
-            <td class="theader">Experience</td>
-            <td class="theader">Member ID</td>
-            <td class="theader">Actions</td>
-        </thead>
-        <tr th:each="member : ${members}">
-            <td class="text-center"><span th:text="${member.name}"></span></td>
-            <td class="text-center"><span th:text="${member.heroClass}"></span></td>
-            <td class="text-center"><span th:text="${member.experience}"></span></td>
-            <td class="text-center"><span th:text="${member.id}"></span></td>
-            <td class="text-center">
-                <form th:action="@{/admin/{id}(id=${member.id})}" method="post">
-    <input type="hidden" name="_method" value="delete">
-    <button type="submit" class="btn btn-danger btn-sm">Remove</button>
-</form>
+            </div>
+            <!-- Tabell -->
+            <table class="listheader">
+                <tr>
+                    <td>Name</td>
+                    <td>Class</td>
+                    <td>Skill</td>
+                    <td>Action</td>
+                </tr>
+            </table>
+            <div class="innercontainer">
+                <table class="listtable">
+                    <tr th:each="member : ${members}">
+                        <td><span th:text="${member.name}"></span></td>
+                        <td><span th:text="${member.heroClass}"></span></td>
+                        <td><span th:text="${member.experience}"></span></td>
+                        <td>
+                            <form th:action="@{/admin/{id}(id=${member.id})}" method="post">
+                                <input type="hidden" name="_method" value="delete">
+                                <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="listfooter"></div>
+        </div>
+    </div>
 
-            </td>
-        </tr>
-    </table>
 
-
+    <div class="login-button-container">
+                        <form th:action="@{/logout}" method="get" class="logout-form">
+                    <button type="submit" class="loginbtn btn btn-primary btn-sm">Logout</button>
+                </form>
+    </div>
 
 </body>
 </html>

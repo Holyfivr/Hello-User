@@ -1,227 +1,488 @@
-/* Bakgrundsfärg på header i tabellen */
-.theader {
-    background: rgb(113, 113, 148) !important;
-    text-align: center !important;
+html,
+body {
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    /* Ingen scroll på hela sidan (med undantag för listan, längre ner)*/
+
+    font-family: im-fell-english-regular, serif !important;
+    color: #2b1c0f !important;
+
+    background: url("/stone_wall2.png") !important;
+    background-size: cover !important;
+
 }
 
-/* Färgschema för ett mindre klottrigt css dokument */
+/* Färgtema */
 :root {
     --main-bg: #ffffff;
     --secondary-bg: #f8f9fa;
-    --primary-color: #acacac;
+    --primary-color: #8c7b6b;
     --secondary-color: #6c757d;
+    --accent-color: #3d2f1d;
 }
 
-/* Iframe settings */
+/* sidebar font design */
+.quicksand-nav-bold {
+    font-weight: 600 !important;
+    font-size: 1.1rem !important;
+    text-decoration: none !important;
+    color: #f1f1f1 !important;
+    transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease !important;
+}
+
+.quicksand-nav-bold:hover {
+    color: #ffe8c2 !important;
+    transform: scale(1.01) !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .3) !important;
+}
+
+/* Sidebar */
+.sidebar {
+    display: flex !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    height: 2.5rem !important;
+    width: 14rem !important;
+    background: #42331d !important;
+    z-index: 100 !important;
+    border-radius: 0 0 10px 0 !important;
+    box-shadow: 2px 2px 6px var(--primary-color) !important;
+    transition: all 0.4s ease !important;
+}
+
+.sidebar-open {
+    flex-direction: row !important;
+    height: 2.5rem !important;
+    width: 27rem !important;
+    box-shadow: 4px 4px 12px var(--primary-color) !important;
+}
+
+.sidebar-title {
+    position: fixed !important;
+    top: 0.4rem !important;
+    left: 1rem !important;
+    font-size: 1.2rem !important;
+    color: #f1f1f1 !important;
+    transition: all 0.3s ease !important;
+}
+
+.sidebar-title:hover {
+    color: #fff !important;
+}
+
+.sidebar-links {
+    display: flex !important;
+    flex-direction: row !important;
+    position: absolute !important;
+    top: 0.4rem !important;
+    right: 1rem !important;
+    opacity: 0 !important;
+    transform: translateX(-10px) !important;
+    transition: all 0.4s ease !important;
+    pointer-events: none !important;
+}
+
+.sidebar-links-open {
+    flex-direction: row !important;
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+    pointer-events: auto !important;
+}
+
+.sidebar-link {
+    display: flex !important;
+    color: #f1f1f1 !important;
+    text-decoration: none !important;
+    margin-left: 0.4rem !important;
+    font-weight: 600 !important;
+    transition: color 0.3s ease !important;
+}
+
+.sidebar-link:hover {
+    color: #ffe8c2 !important;
+}
+
+/* knapp för att toggla sidebar */
+.toggle-btn {
+    position: absolute !important;
+    top: -1.35rem !important;
+    left: 11.5rem !important;
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer !important;
+    border-radius: 10% !important;
+    z-index: 110 !important;
+    transition: transform 0.3s ease !important;
+    font-size: 3rem !important;
+    width: 1.5rem !important;
+}
+
+.toggle-btn:hover {
+    transform: scale(1.1) !important;
+}
+
+.material-symbols-outlined {
+    margin-left: -0.4rem !important;
+
+    color: #fff !important;
+    border-radius: 3px !important;
+}
+
+/* Iframe */
 #mainframe {
-    width: 100%;
-    height: 80vh;
+    width: 100% !important;
+    height: 100% !important;
+    border: none !important;
     z-index: 10 !important;
 }
 
-/* Font för länkar */
-.quicksand-nav-bold {
-    top: 0;
-    left: 0;
-    padding-left: 1rem;
-    font-weight: 600;
-    font-size: 1.5rem;
-    color: var(--color-primary);
-    text-decoration: none;
-    transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
-}
-.quicksand-nav-bold:hover {
-    color: #000;
-    transform: scale(1.01);
-    text-shadow: 2px 2px 2px var(--color-primary);
+.content-container {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    overflow: hidden !important;
 }
 
+.listcontainer {
 
-/* Sidebar settings nedanför */
-.sidebar-title {
-    position: fixed;
-    top: 0.4rem;
-    margin-left: 1rem;
-    font-size: 1.2rem;
-    color: var(--primary-color);
-}
-.sidebar-title:hover {
-    color: #000;
-    transform: scale(1.01);
-    text-shadow: 2px 2px 2px var(--color-primary);
+    border-radius: 10px !important;
+    width: 80rem !important;
+    min-width: 80rem !important;
+    max-width: 80rem !important;
+    max-height: 95% !important;
+    padding: 1rem 1.5rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
 }
 
-/* Länkar i sidebar */
-.sidebar-link {
-    z-index: 1;
-    display: block;
-    color: var(--primary-color);
-    text-decoration: none;
-    transition: background-color 0.3s, color 0.3s, ease-in-out 0.2s;
-    margin-left: 1rem;
-}
-/* div som länkar ligger i. Används för att underlätta animationer och positionering på länkarna i förhållande till sidebaren*/
-.sidebar-links {
-    display: flex;
-    flex-direction: row;
-    position: absolute;
-
-    opacity: 0;
-    right: 1rem;
-    transform: translateX(-10px);
-    transition:
-        opacity 0.4s ease,
-        width 0.5s ease,
-        height 0.5s ease,
-        padding 0.3s ease,
-        border-radius 0.3s ease,
-        box-shadow 0.3s ease,
-        transform 0.3s ease;
-
-    pointer-events: none;
-}
-/* properties som sidebar-links diven har när sidebaren är öppnad*/
-.sidebar-links-open {
-    opacity: 1;
-    right: 1rem;
-    transform: translateX(0);
-    transition:
-        opacity 0.4s ease,
-        width 0.5s ease,
-        height 0.5s ease,
-        padding 0.3s ease,
-        border-radius 0.3s ease,
-        box-shadow 0.3s ease,
-        transform 0.3s ease;
-
-    pointer-events: auto;
-}
-/* Huvud sidebar stil */
-.sidebar {
-    display: flex;
-    position: fixed;
-    height: 2.5rem;
-    padding-right: 1rem;
-    width: 10rem;
-    background: #6c757d;
-    z-index: 1 !important;
-    border-radius: 0 0 10px 0;
-    box-shadow: 2px 2px 6px var(--color-primary) !important;
-    transition:
-        width 0.5s ease,
-        height 0.5s ease,
-        padding 0.3s ease,
-        border-radius 0.3s ease,
-        box-shadow 0.3s ease,
-        transform 0.3s ease;
+.adminheader {
+    width: fit-content !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin-bottom: 0.6rem !important;
+    padding: 0 0.25rem !important;
+    flex-shrink: 0 !important;
+    margin: 0 auto !important;
+    margin-top: -1rem !important;
 
 }
-/* properties som sidebaren har när den är öppnad*/
-.sidebar-open {
-    flex-direction: column;
-    height: 2.5rem;
-    width: 25rem;
 
-    box-shadow: 4px 4px 12px var(--color-primary) !important;
-    transition:
-        width 0.5s ease,
-        height 0.5s ease,
-        padding 0.3s ease,
-        border-radius 0.3s ease,
-        box-shadow 0.3s ease,
-        transform 0.3s ease;
+.add-member-form {
+    display: flex !important;
+    gap: 0.5rem !important;
 }
 
-/* Media query för mindre skärmar */
-@media (max-width: 400px) {
+.add-member-form input {
+    padding: 0.35rem 0.6rem !important;
+    border: 1px solid #a08b7a !important;
+    border-radius: 4px !important;
+}
 
-    /* Justera positionen för toggle-knappen */
-    .toggle-btn {
-        position: absolute;
-        top: 0.4rem;
-        right: 0.5rem;
-        left: auto !important;
+.add-member-form .btn {
+    background-color: #8c7b6b !important;
+    border: none !important;
+}
+
+.add-member-form .btn:hover {
+    background-color: #5d4c3d !important;
+}
+
+.logout-form .btn {
+    background-color: #b0a18f !important;
+    border: none !important;
+    color: #fff !important;
+}
+
+.logout-form .btn:hover {
+    background-color: #8c7b6b !important;
+}
+
+
+.listheader {
+    background: url("/scroll_top.png") no-repeat !important;
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+    width: 70% !important;
+    height: 4rem !important;
+    table-layout: fixed !important;
+    text-align: center !important;
+    font-weight: bold !important;
+    flex-shrink: 0 !important;
+    z-index: 2 !important;
+    margin: 0 auto !important;
+
+}
+
+.listheader td {
+    padding: 0.45rem !important;
+    font-size: 1rem !important;
+}
+
+.innercontainer {
+
+    flex: 1 1 auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    margin-top: -1rem !important;
+
+}
+
+::-webkit-scrollbar {
+    display: none !important;
+}
+
+/* Listan med heroes */
+.listtable {
+    background: url("/scroll_center.png") no-repeat center top !important;
+    background-size: 95% 100% !important;
+    margin: 0 auto !important;
+    width: 70% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    text-align: center !important;
+}
+
+.listtable td {
+    padding: 0.35rem !important;
+    font-size: 0.95rem !important;
+}
+
+/* Knappar i tabellen (bootstrap override) */
+.btn-danger {
+    background-color: rgba(134, 91, 65, 0.459) !important;
+    border: none !important;
+}
+
+.btn-danger:hover {
+    background-color: rgba(0, 0, 0, 0.596) !important;
+}
+
+/* Modal för inloggning */
+.modal {
+    width: 20rem !important;
+    margin: 0 auto !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+}
+
+.memberform {
+    font-size: .7rem !important;
+    padding: .35rem .55rem !important;
+    border-radius: 4px !important;
+    width: 7rem !important;
+}
+
+.listfooter {
+    background: url("/scroll_bottom.png") no-repeat center bottom !important;
+    background-size: 100% 100% !important;
+    width: 70% !important;
+    height: 4rem !important;
+    margin: 0 auto !important;
+    flex-shrink: 0 !important;
+    z-index: 2 !important;
+    margin-top: -1rem !important;
+}
+
+.login-button-container {
+
+    position: fixed !important;
+    width: 5rem !important;
+    height: 5rem !important;
+    right: 0px !important;
+    top: 1rem !important;
+    z-index: 100;
+}
+
+.loginbtn {
+    background-color: #b0a18f !important;
+    border: none !important;
+    color: #fff !important;
+
+}
+
+a {
+    text-decoration: none !important;
+    color: #f1f1f1 !important;
+}
+
+a:hover {
+    color: #6b3d00 !important;
+
+}
+
+.loginbtn:hover {
+    background-color: #8c7b6b !important;
+
+}
+
+.form-label {
+    color: #f1f1f1 !important;
+}
+
+.noticeboard {
+    margin: 0 auto !important;
+    background: url("/notice_board.png") no-repeat center top !important;
+    height: 97% !important;
+    width: 50rem !important;
+    background-size: 50rem 100% !important;
+    color: #f8f9fa !important;
+    padding: 4rem 6rem !important;
+
+}
+
+.welcome-body {
+
+    background: url("/stone_wall2.png") !important;
+    background-size: cover !important;
+}
+
+.notice {
+    background: url("/notice.png") no-repeat center top !important;
+    background-size: 100% 107% !important;
+    height: 98% !important;
+    width: 100% !important;
+    color: #000000 !important;
+    overflow: hidden !important;
+}
+
+.notice-content {
+    margin: 10% !important;
+    margin-top: 24% !important;
+    margin-bottom: 20% !important;
+    height: 80% !important;
+    overflow: scroll !important;
+}
+
+.im-fell-english-regular {
+    font-family: "IM Fell English", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.im-fell-english-regular-italic {
+    font-family: "IM Fell English", serif;
+    font-weight: 400;
+    font-style: italic;
+}
+
+
+@media (max-width: 900px) {
+    .noticeboard {
+        width: 99% !important;
+        height: 99% !important;
+        background-size: 100% 100% !important;
+        padding: 3rem 4rem !important;
     }
 
-    /* Justera så att bredden på sidebar täcker skärmen, samt att den expanderar neråt istället för sidleds */
-    .sidebar {
-        position: relative;
-        flex-direction: column;
-        height: 2.5rem;
-        width: 100%;
-        border-radius: 0px;
+    .listcontainer {
+        width: 50rem !important;
+        min-width: 50rem !important;
+        height: 88vh !important;
+        padding: 0.75rem 1rem !important;
     }
+
+    .tableheader td,
+    .listtable td {
+        font-size: 0.9rem !important;
+    }
+
+
+
+
+    .memberform {
+        border-radius: 4px !important;
+        width: 6rem !important;
+    }
+}
+
+@media (max-width: 540px) {
+
+    .memberform {
+        border-radius: 4px !important;
+        width: 5rem !important;
+    }
+
     .sidebar-open {
-        position: relative;
-        flex-direction: column;
-        height: 8rem;
-        width: 100%;
-        border-radius: 0px;
+        width: 100% !important;
+        border-radius: 0 !important;
     }
 
-    /* Samma som ovan, men för själva länk-diven */
+
+
+
+    .listcontainer {
+        width: 30rem !important;
+        min-width: 30rem !important;
+        height: 88vh !important;
+    }
+}
+
+@media (max-width: 435px) {
+
+    .sidebar-open {
+        flex-direction: column !important;
+        height: 7rem !important;
+    }
+
+
+
     .sidebar-links {
-        width: 100%;
-        text-align: center;
-        opacity: 0;
-        transform: translateY(-10px);
-        justify-content: center;
-        bottom: 1rem;
-        flex-direction: column;
-        transition:
-            opacity 0.4s ease,
-            width 0.5s ease,
-            height 0.5s ease,
-            padding 0.3s ease,
-            border-radius 0.3s ease,
-            box-shadow 0.3s ease,
-            transform 0.3s ease;
-        pointer-events: none;
+        flex-direction: column !important;
+        opacity: 0 !important;
+        left: 1rem !important;
+        margin: 0 auto !important;
+        transform: translateY(0rem) !important;
+        transition: all 0.4s ease !important;
+        pointer-events: none !important;
     }
+
     .sidebar-links-open {
-        width: 100%;
-        text-align: center;
-        opacity: 1;
-        transform: translateY(0);
-        justify-content: center;
-        bottom: 1rem;
-        flex-direction: column;
-        transition:
-            opacity 0.4s ease,
-            width 0.5s ease,
-            height 0.5s ease,
-            padding 0.3s ease,
-            border-radius 0.3s ease,
-            box-shadow 0.3s ease,
-            transform 0.3s ease;
-        pointer-events: auto;
+        flex-direction: column !important;
+        opacity: 1 !important;
+        transform: translateY(2rem) !important;
+        pointer-events: auto !important;
     }
 
+
+
+
+    .listcontainer {
+        width: 30rem !important;
+        min-width: 30rem !important;
+        height: 88vh !important;
+    }
 }
 
-/* Knapp som expanderar menyn */
-.toggle-btn {
-    position: absolute;
-    top: 0.4rem;
-    left: 7.5rem;
-    background: rgb(255, 255, 255, 0.0);
-    border: none;
-    cursor: pointer;
-    border-radius: 10%;
-    z-index: 10;
-    transition: transform 0.3s ease;
-    height: 1rem !important;
-    width: 1.5rem;
-}
-.toggle-btn:hover {
-    transform: scale(1.2);
-    text-shadow: 2px 2px 3px var(--color-primary);
-}
+@media (max-width: 300px) {
+    .memberform {
+        width: 3.5rem !important;
+    }
 
-/* Stil för ikonen i toggle-knappen */
-.material-symbols-outlined {
-    margin-left: -0.4rem !important;
-    background-color: var(--secondary-color) !important;
-    border: 1px solid black;
-    border-radius: 3px;
+    .sidebar {
+        width: 100% !important;
+        border-radius: 0 !important;
+    }
+
+
+
+
+    .toggle-btn {
+        left: auto !important;
+        right: 0.5rem !important;
+    }
+
+    .listcontainer {
+        width: 25rem !important;
+        min-width: 25rem !important;
+        height: 88vh !important;
+    }
+
 }
