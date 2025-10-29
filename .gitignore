@@ -34,3 +34,4 @@ build/
 
 info.txt
 localtesting.properties
+src/main/resources/static/bs.css

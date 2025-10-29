@@ -35,16 +35,17 @@ public class ListController {
             @SuppressWarnings("unchecked")
             Map<String, Object> response = HTTP.getForObject(DATABASE_URL, Map.class); // Hämtar medlemmar från firebase databasen
 
-            if (response != null) {                                                   // Kollar så att svaret inte är null
+            if (response != null) {                                                    // Kollar så att svaret inte är null
                 for (Map.Entry<String, Object> member : response.entrySet()) {        // Loopar igenom varje medlem i svaret
                     Object value = member.getValue();                                // Hämtar värdet för varje medlem
                     if (value instanceof Map) {
                         @SuppressWarnings("unchecked")
                         Map<String, Object> memberMap = (Map<String, Object>) value;                          // Castar värdet till en map
-                        String ssn = memberMap.getOrDefault("ssn", member.getKey()).toString();           // Hämtar personnummer eller använder nyckeln som fallback
-                        String name = memberMap.getOrDefault("name", "").toString();       // Hämtar namn
-                        String email = memberMap.getOrDefault("email", "").toString();    // Hämtar email
-                        membersList.add(new Member(ssn, name, email));                            // Lägger till medlemmen i listan
+                        String memberID = memberMap.getOrDefault("memberID", member.getKey()).toString();         // Hämtar personnummer eller använder nyckeln som fallback
+                        String name = memberMap.getOrDefault("name", "").toString();                // Hämtar namn
+                        String heroClass = memberMap.getOrDefault("heroClass", "").toString();     // Hämtar klass
+                        String experience = memberMap.getOrDefault("experience", "").toString();  // Hämtar erfarenhet
+                        membersList.add(new Member(name, heroClass, experience, memberID));                       // Lägger till medlemmen i listan
                     }
                 }
             }
@@ -52,9 +53,8 @@ public class ListController {
             System.err.println("Error reading members: " + e.getMessage());
         }
 
-        model.addAttribute("firebaseEmail", adminEmail); // TODO: Ta bort när testat klart
-        model.addAttribute("firebasePassword", adminPassword); // TODO: Ta bort när testat klart
         model.addAttribute("members", membersList); // Lägger till listan av medlemmar i modellen för att kunna användas i list.html
+        
         return "list";
     }
 }

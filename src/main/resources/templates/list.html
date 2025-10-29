@@ -2,53 +2,85 @@
 <html lang="en" xmlns="http://www.thymeleaf.org">
 
 <head>
-    <title>User List</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="script.js" defer></script>
-    <link rel="stylesheet" href="styles.css">
-    <!-- Bootstrap CSS and JS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
-        crossorigin="anonymous"></script>
+    <title>Guild Roster — The Order of the Black Hand</title>
 
+    <link rel="stylesheet" href="/styles.css">
 
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/script.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Kumar+One+Outline&family=MedievalSharp&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
 
 </head>
 
 <body>
+    <div class="content-container">
+
+        <div class="listcontainer">
 
 
 
-    <!--        DETTA FORMULÄRET SKA EJ FINNAS PÅ LISTSIDAN NÄR SYSTEMET ÄR KLART: TODO: TA BORT NÄR KLAR
-            <form id="addMemberForm" method="post" th:action="@{/members}">
-            <input type="text" name="name" placeholder="Input username...">
-            <input type="text" name="email" placeholder="Input email...">
-            <input type="text" name="ssn" placeholder="Personnummer (SSN)">
-            
-            HÅRDKODAD LOGIN FÖR TESTNING AV SKRIVFUNKTION MED INLOGGNING TODO: TA BORT NÄR SYSTEMET ÄR KLART
-            <input type="hidden" name="firebaseEmail" th:value="${firebaseEmail}"> 
-            <input type="hidden" name="firebasePassword" th:value="${firebasePassword}">
-            <button type="submit">Add User</button>
-        </form> 
--->
+            <!-- Tabell med medlemmar -->
+            <table class="listheader">
+                <tr>
+                    <td>Name</td>
+                    <td>Class</td>
+                    <td>Skill</td>
+                    <td>Action</td>
+                </tr>
+            </table>
 
-    <table class="table table-striped table-dark centered-table">
+            <div class="innercontainer">
+                <table class="listtable">
+                    <tr th:each="member : ${members}">
+                        <td><span th:text="${member.name}"></span></td>
+                        <td><span th:text="${member.heroClass}"></span></td>
+                        <td><span th:text="${member.experience}"></span></td>
+                        <td>
+                            <button type="button" class="btn btn-danger btn-sm" th:data-id="${member.id}" onclick="">
+                                Hire
+                            </button>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="listfooter"></div>
 
-        <thead>
-            <td class="theader">Name</td>
-            <td class="theader">Email</td>
-        </thead>
-        <tr th:each="member : ${members}">
-            <td><span th:text="${member.name}"></span></td>
-            <td><span th:text="${member.email}"></td></span>
-        </tr>
-    </table>
+        </div>
+    </div>
 
+    <!-- Login modal -->
+    <div class="modal" tabindex="-1" id="loginModal">
+        <div class="modal-dialog">
+            <div class="modal-content text-center" style="background-color: rgba(10, 7, 2, 0.712);">
+                <div style="text-align: right;">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="text-center">
+                    <form method="post" th:action="@{/login}">
+                        <label for="password" class="form-label">Enter Password</label>
+                        <input type="password" name="password" class="form-control"
+                            style="width: 75%; margin: 0 auto;" required>
+                        <div class="text-center mt-3 mb-2">
+                            <button type="submit" class="loginbtn btn btn-primary">Login</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 
+            <!-- Login knapp -->
+            <div class="login-button-container">
+                <button type="button" class="loginbtn btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#loginModal">
+                    Login
+                </button>
+            </div>
 
 </body>
-
 </html>
