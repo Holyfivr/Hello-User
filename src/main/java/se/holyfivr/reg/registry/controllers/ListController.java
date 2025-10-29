@@ -41,10 +41,11 @@ public class ListController {
                     if (value instanceof Map) {
                         @SuppressWarnings("unchecked")
                         Map<String, Object> memberMap = (Map<String, Object>) value;                          // Castar värdet till en map
-                        String ssn = memberMap.getOrDefault("ssn", member.getKey()).toString();           // Hämtar personnummer eller använder nyckeln som fallback
+                        String memberID = memberMap.getOrDefault("memberID", member.getKey()).toString();           // Hämtar personnummer eller använder nyckeln som fallback
                         String name = memberMap.getOrDefault("name", "").toString();       // Hämtar namn
-                        String email = memberMap.getOrDefault("email", "").toString();    // Hämtar email
-                        membersList.add(new Member(ssn, name, email));                            // Lägger till medlemmen i listan
+                        String heroClass = memberMap.getOrDefault("heroClass", "").toString();    // Hämtar klass
+                        String experience = memberMap.getOrDefault("experience", "").toString(); // Hämtar erfarenhet
+                        membersList.add(new Member(name, heroClass, experience, memberID));                            // Lägger till medlemmen i listan
                     }
                 }
             }

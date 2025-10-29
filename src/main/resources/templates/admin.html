@@ -16,9 +16,9 @@
     
         <!-- Formulär för att lägga till ny medlem -->
         <form id="addMemberForm" method="post" th:action="@{/admin}">
-            <input type="text" name="name" placeholder="Input username...">
-            <input type="text" name="email" placeholder="Input email...">
-            <input type="text" name="ssn" placeholder="Personnummer (SSN)">
+            <input type="text" name="name" placeholder="Input hero name...">
+            <input type="text" name="heroClass" placeholder="Input hero class...">
+            <input type="text" name="experience" placeholder="Input hero experience...">
             
             <!-- Hårdkodad login för testning TODO: TA BORT NÄR SYSTEMET ÄR KLART -->
             <input type="hidden" name="firebaseEmail" th:value="${firebaseEmail}"> 
@@ -30,11 +30,23 @@
     <table class="table table-striped table-dark centered-table">
         <thead>
             <td class="theader">Name</td>
-            <td class="theader">Email</td>
+            <td class="theader">Hero Class</td>
+            <td class="theader">Experience</td>
+            <td class="theader">Member ID</td>
+            <td class="theader">Actions</td>
         </thead>
         <tr th:each="member : ${members}">
-            <td><span th:text="${member.name}"></span></td>
-            <td><span th:text="${member.email}"></td></span>
+            <td class="text-center"><span th:text="${member.name}"></span></td>
+            <td class="text-center"><span th:text="${member.heroClass}"></span></td>
+            <td class="text-center"><span th:text="${member.experience}"></span></td>
+            <td class="text-center"><span th:text="${member.id}"></span></td>
+            <td class="text-center">
+                <form th:action="@{/admin/{id}(id=${member.id})}" method="post">
+    <input type="hidden" name="_method" value="delete">
+    <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+</form>
+
+            </td>
         </tr>
     </table>
 

@@ -1,35 +1,27 @@
 package se.holyfivr.reg.registry;
 
-
 // Modellklass för medlem
 
 public class Member {
 
-    private String ssn;
     private String name;
-    private String email;
+    private String heroClass;
+    private String experience;
+    private String id;
 
-    public Member() {
-    }
-
-    public Member(String name, String email) {
-        this.ssn = null;
+    public Member(String name, String heroClass, String experience, String id) {
         this.name = name;
-        this.email = email;
+        this.heroClass = heroClass;
+        this.experience = experience;
+        this.id = id;
     }
 
-    public Member(String ssn, String name, String email) {
-        this.ssn = ssn;
-        this.name = name;
-        this.email = email;
+    public String getExperience() {
+        return experience;
     }
 
-    public String getSsn() {
-        return ssn;
-    }
-
-    public void setSsn(String ssn) {
-        this.ssn = ssn;
+    public void setExperience(String experience) {
+        this.experience = experience;
     }
 
     public String getName() {
@@ -40,12 +32,20 @@ public class Member {
         this.name = name;
     }
 
-    public String getEmail() {
-        return email;
+    public String getHeroClass() {
+        return heroClass;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
+    public void setHeroClass(String heroClass) {
+        this.heroClass = heroClass;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
     }
 
 }

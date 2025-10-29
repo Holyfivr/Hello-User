@@ -25,11 +25,13 @@
 
         <thead>
             <td class="theader">Name</td>
-            <td class="theader">Email</td>
+            <td class="theader">Class</td>
+            <td class="theader">Experience</td>
         </thead>
         <tr th:each="member : ${members}">
             <td><span th:text="${member.name}"></span></td>
-            <td><span th:text="${member.email}"></td></span>
+            <td><span th:text="${member.heroClass}"></span></td>
+            <td><span th:text="${member.experience}"></span></td>
         </tr>
     </table>
 

@@ -3,12 +3,15 @@ package se.holyfivr.reg.registry.controllers;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
+
 
 import se.holyfivr.reg.registry.Member;
 
@@ -16,6 +19,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  * Jag har enbart använt firebase med JS tidigare, vilket jag upplevde mycket
@@ -67,7 +72,11 @@ public class AdminController {
                 idToken = null;
             }
 
-            String memberId = member.getSsn(); // Använder personnummer som ID för medlemmen
+            LocalDateTime now = LocalDateTime.now();
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
+            System.out.println("now");
+            System.out.println(now);
+            String memberId = now.format(formatter); // Skapar unikt id baserat på datum och tid medlemmen skapades
             String writeUrl = DATABASE_URL + "/members/" + memberId + ".json?auth=" + idToken; // Bygger URL för att
                                                                                                // skriva till databasen
             HTTP.put(writeUrl, member); // Skriver medlemmen till databasen
@@ -104,10 +113,11 @@ public class AdminController {
                     if (value instanceof Map) {
                         @SuppressWarnings("unchecked")
                         Map<String, Object> memberMap = (Map<String, Object>) value;                          // Castar värdet till en map
-                        String ssn = memberMap.getOrDefault("ssn", member.getKey()).toString();           // Hämtar personnummer eller använder nyckeln som fallback
-                        String name = memberMap.getOrDefault("name", "").toString();       // Hämtar namn
-                        String email = memberMap.getOrDefault("email", "").toString();    // Hämtar email
-                        membersList.add(new Member(ssn, name, email));                            // Lägger till medlemmen i listan
+                        String id = memberMap.getOrDefault("id", member.getKey()).toString();                   // id
+                        String name = memberMap.getOrDefault("name", "").toString();                // Hämtar namn
+                        String heroClass = memberMap.getOrDefault("heroClass", "").toString();     // Hämtar klass
+                        String experience = memberMap.getOrDefault("experience", "").toString(); // Hämtar herostyrka
+                        membersList.add(new Member(name, heroClass, experience, id));                            // Lägger till medlemmen i listan
                     }
                 }
             }
@@ -122,6 +132,18 @@ public class AdminController {
     }
 
 
+    @DeleteMapping("/admin/{id}")
+    public String deleteMember(@PathVariable("id") String memberId) {
+        String deleteUrl = DATABASE_URL + "/members/" + memberId + ".json"; // Bygger URL för att ta bort heroen
+
+        try {
+            HTTP.delete(deleteUrl); // Tar bort heroen från databasen
+        } catch (RestClientException e) {
+            System.err.println("Error deleting hero: " + e.getMessage());
+        }
+
+        return "redirect:/admin";
+    }
 
 
 
