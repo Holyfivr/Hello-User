@@ -13,13 +13,13 @@ if (logoutBtn) {
 
 // Om token finns i localStorage men inte i session, återställ
 (async () => {
-  const storedToken = localStorage.getItem("idToken");
+  const storedToken = localStorage.getItem("idToken");  
   if (storedToken) {
     try {
-      await fetch("/auth/restore", {
+      await fetch("/auth/restore", {  
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ idToken: storedToken }),
+        body: JSON.stringify({ idToken: storedToken }), 
       });
       console.log("Session restored on server.");
     } catch (e) {
@@ -31,19 +31,20 @@ if (logoutBtn) {
 
 
 document.addEventListener("DOMContentLoaded", () => {
-  const loginButton = document.querySelector('[data-bs-target="#loginModal"]');
+  const loginButton = document.querySelector('[data-bs-target="#loginModal"]'); 
 
   // Om användaren redan har token i localStorage
-  const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
-  if (isLoggedIn && loginButton) {
-    loginButton.textContent = "Admin Panel";
-    loginButton.addEventListener("click", () => (window.location.href = "/admin"));
+  const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";  // Kontrollera inloggningsstatus
+  if (isLoggedIn && loginButton) {                                  // Om inloggad, ändra knapp till "Admin"
+    loginButton.textContent = "Admin";
+    loginButton.addEventListener("click", () => (window.location.href = "/admin")); // Gå till admin-sidan
   } else if (loginButton) {
-    loginButton.textContent = "Login";
+    loginButton.textContent = "Login"; // Annars visa "Login"
   }
 });
 
 // Sidebar och ikonhantering
+// ändrar ikon baserat på sidebar-status och skärmstorlek, osv...
 let btn = document.getElementById("toggleBtn");
 let sidebar = document.getElementById("sidebar");
 let sidebarLinks = document.getElementById("sidebar-links");

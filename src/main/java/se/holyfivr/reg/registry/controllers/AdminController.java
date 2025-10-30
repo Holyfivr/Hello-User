@@ -27,6 +27,7 @@ import java.time.format.DateTimeFormatter;
 @Controller
 public class AdminController {
 
+    //konstanter för att slippa upprepning i koden
     private static final String DATABASE_URL = "https://member-registry-default-rtdb.europe-west1.firebasedatabase.app";
     private static final RestTemplate HTTP = new RestTemplate();
     private static final String ID_TOKEN = "fireBaseIdToken";

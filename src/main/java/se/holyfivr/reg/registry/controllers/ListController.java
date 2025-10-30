@@ -19,12 +19,6 @@ public class ListController {
 
     @Value("${firebase.adminEmail}")
     private String adminEmail; // Läser in hårdkodad mail ifrån local fil som ej kan pushas till GitHub
-
-    // TODO: ta bort när testat klart
-
-    @Value("${firebase.adminPassword}")
-    private String adminPassword; // Läser in hårdkodat lösenord ifrån local fil som ej kan pushas till GitHub
-
     
     @GetMapping("/list") 
     public String listMembers(Model model) { // metod för att lista medlemmar
