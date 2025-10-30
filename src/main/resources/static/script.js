@@ -1,10 +1,12 @@
-// Innehåller sidebar, login-hantering och ikonuppdatering
+
 
 // Rensar localStorage vid logout
 const logoutBtn = document.getElementById("logoutBtn");
 if (logoutBtn) {
   logoutBtn.addEventListener("click", (e) => {
-    localStorage.clear();                                 // rensar tokens
+    //localStorage.clear();                                 // rensar tokens (TAS BORT OM HERODATA SKA SPARAS I LOCALSTORAGE - INTE BESTÄMT ÄNNU ) --- TODO
+    localStorage.removeItem("isLoggedIn");                 // tar bort inloggningsstatus
+    localStorage.removeItem("idToken");                   // tar bort idToken
     window.location.href = "/logout";                    // reloadar sidan för att logga ut
   });
 }
@@ -85,5 +87,19 @@ document.querySelectorAll(".sidebar-link").forEach((link) => {
       : isOpen
       ? "keyboard_double_arrow_left"
       : "keyboard_double_arrow_right";
+  });
+});
+
+// Hanterar "Hire" knapp klick i medlemslistan
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".hirebtn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const row = btn.closest("tr");
+      document.getElementById("memberIdInput").value = btn.dataset.id;                                                      // Använder id 
+      document.getElementById("memberNameInput").value = row.querySelector(".memberName").textContent.trim();              // Hämtar namn 
+      document.getElementById("memberClassInput").value = row.querySelector(".memberClass").textContent.trim();           // Hämtar klass
+      document.getElementById("memberExperienceInput").value = row.querySelector(".memberExperience").textContent.trim();// Hämtar skillnivå 
+      document.getElementById("heroName").textContent = row.querySelector(".memberName").textContent.trim();            // Visar namn i modalen
+    });
   });
 });

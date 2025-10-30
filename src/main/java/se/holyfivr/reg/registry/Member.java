@@ -8,6 +8,7 @@ public class Member {
     private String heroClass;
     private String experience;
     private String id;
+    
 
     public Member(String name, String heroClass, String experience, String id) {
         this.name = name;
@@ -47,5 +48,6 @@ public class Member {
     public void setId(String id) {
         this.id = id;
     }
+
 
 }
