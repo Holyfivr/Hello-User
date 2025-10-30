@@ -325,6 +325,21 @@ body {
     z-index: 100;
 }
 
+.fallen-button-container {
+    position: fixed !important;
+    width: 100% !important;
+    text-align: center !important;
+    bottom: 11% !important;
+    z-index: 100;
+}
+.fallenbtn {
+    margin: 0 auto !important;
+    background-size: 100% 100% !important;
+    border: none !important;
+    color: #000000 !important;
+    
+}
+
 .loginbtn {
     background-size: 100% 100% !important;
     border: none !important;

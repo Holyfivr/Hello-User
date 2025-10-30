@@ -20,6 +20,7 @@ public class AdventureController {
     private int monsterRoll;
     private int difficultyClass;
     private int diceBonus;
+    private String monster;
   
     @PostMapping("/list/adventure")
     public String postAdventure(@ModelAttribute Member hero, 
@@ -31,12 +32,12 @@ public class AdventureController {
         try {
             // Sätter DC baserat på monstertyp
             switch (enemy) {
-                case "wolf"     -> difficultyClass = 10;
-                case "goblin"   -> difficultyClass = 20;
-                case "orc"      -> difficultyClass = 30;
-                case "troll"    -> difficultyClass = 40;
-                case "giant"    -> difficultyClass = 50;
-                case "dragon"   -> difficultyClass = 65;
+                case "wolf"     -> {difficultyClass = 10; monster = "Wolves"; } 
+                case "goblin"   -> {difficultyClass = 20; monster = "Goblins"; }
+                case "orc"      -> {difficultyClass = 30; monster = "Orcs"; }
+                case "troll"    -> {difficultyClass = 40; monster = "Troll"; }
+                case "giant"    -> {difficultyClass = 50; monster = "Giant"; }
+                case "dragon"   -> {difficultyClass = 65; monster = "Dragon"; }
                 default         -> difficultyClass = 0;
             }
 
@@ -77,14 +78,13 @@ public class AdventureController {
                                      @RequestParam("heroName") String heroName,
                                      Model model) {
 
-        String heroResult = String.format("Hero    : %d (d100: %d + bonus: %d)", finalRoll, diceRoll, diceBonus);
+        String heroResult = String.format("%s : %d (d100: %d + bonus: %d)", heroName, finalRoll, diceRoll, diceBonus);
 
-        String monsterResult = String.format("Monster : %d (d100: %d + DC: %d)", monsterFinalRoll, monsterRoll, difficultyClass);
+        String monsterResult = String.format("%s : %d (d100: %d + DC: %d)", monster, monsterFinalRoll, monsterRoll, difficultyClass);
 
-        String win = heroName + " defeated the monster! <br> " + heroResult + "<br>" + monsterResult + "<br>";
+        String win = "Victory! <br><br> " +  heroName + " defeated the "+ monster + "! <br> " + heroResult + "<br>" + monsterResult + "<br>";
 
-        String lose = heroName + " was defeated by the monster... <br> " + heroResult + "<br>" + monsterResult + "<br>"
-                + "<br>" + "... At least you don't have to pay their fee.";
+        String lose = "Defeat! <br><br> " + heroName + " was defeated by the "+ monster + "... <br> " + heroResult + "<br>" + monsterResult;
 
         if (victory) {
             model.addAttribute("resultText", win);

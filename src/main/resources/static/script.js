@@ -15,13 +15,13 @@ if (logoutBtn) {
 
 // Om token finns i localStorage men inte i session, återställ
 (async () => {
-  const storedToken = localStorage.getItem("idToken");  
+  const storedToken = localStorage.getItem("idToken");
   if (storedToken) {
     try {
-      await fetch("/auth/restore", {  
+      await fetch("/auth/restore", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ idToken: storedToken }), 
+        body: JSON.stringify({ idToken: storedToken }),
       });
       console.log("Session restored on server.");
     } catch (e) {
@@ -33,7 +33,7 @@ if (logoutBtn) {
 
 
 document.addEventListener("DOMContentLoaded", () => {
-  const loginButton = document.querySelector('[data-bs-target="#loginModal"]'); 
+  const loginButton = document.querySelector('[data-bs-target="#loginModal"]');
 
   // Om användaren redan har token i localStorage
   const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";  // Kontrollera inloggningsstatus
@@ -65,8 +65,8 @@ if (btn && sidebar && sidebarLinks) {
         ? "keyboard_double_arrow_up"
         : "keyboard_double_arrow_down"
       : isOpen
-      ? "keyboard_double_arrow_left"
-      : "keyboard_double_arrow_right";
+        ? "keyboard_double_arrow_left"
+        : "keyboard_double_arrow_right";
   });
 }
 
@@ -85,8 +85,8 @@ document.querySelectorAll(".sidebar-link").forEach((link) => {
         ? "keyboard_double_arrow_up"
         : "keyboard_double_arrow_down"
       : isOpen
-      ? "keyboard_double_arrow_left"
-      : "keyboard_double_arrow_right";
+        ? "keyboard_double_arrow_left"
+        : "keyboard_double_arrow_right";
   });
 });
 
@@ -100,6 +100,34 @@ document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("memberClassInput").value = row.querySelector(".memberClass").textContent.trim();           // Hämtar klass
       document.getElementById("memberExperienceInput").value = row.querySelector(".memberExperience").textContent.trim();// Hämtar skillnivå 
       document.getElementById("heroName").textContent = row.querySelector(".memberName").textContent.trim();            // Visar namn i modalen
+      console.log(document.getElementById("memberIdInput").value);
     });
+  });
+});
+
+
+// Sparar vald hero i localStorage vid "Hire" knapp klick
+document.addEventListener("DOMContentLoaded", () => {
+  const hireButton = document.getElementById("startMission");
+  if (hireButton) {
+    hireButton.addEventListener("click", () => {    
+      const heroId = document.getElementById("memberIdInput").value;
+      const heroName = document.getElementById("memberNameInput").value;
+      if (!heroId) {
+        return;
+      }
+      localStorage.setItem("storedAdventurer", heroName);
+    });
+  }
+});
+
+// Kollar localstorage efter döda heroes och döljer dem i listan när den laddas.
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".hirebtn").forEach((btn) => {
+    const row = btn.closest("tr");
+    const heroName = row.querySelector(".memberName").textContent.trim();
+    if (localStorage.getItem(heroName)) {
+      row.style.display = "none"; 
+    }
   });
 });
