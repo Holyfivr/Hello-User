@@ -13,21 +13,23 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="/script.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Kumar+One+Outline&family=MedievalSharp&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Kumar+One+Outline&family=MedievalSharp&family=Quicksand:wght@300..700&display=swap"
+        rel="stylesheet">
 
 </head>
 
+
 <body>
-    
-    <div class="content-container">
+    <div class="noticeboard">
 
         <div class="listcontainer">
 
 
 
             <!-- Tabell med medlemmar -->
-            <table class="listheader">
+            <table class="listheader im-fell-english-regular">
                 <tr>
                     <td>Name</td>
                     <td>Class</td>
@@ -36,13 +38,16 @@
                 </tr>
             </table>
 
+
             <div class="innercontainer">
-                <table class="listtable">
+                <table class="listtable im-fell-english-regular">
+                    
                     <tr th:each="member : ${members}">
-                        <td><span th:text="${member.name}"></span></td>
-                        <td><span th:text="${member.heroClass}"></span></td>
-                        <td><span th:text="${member.experience}"></span></td>
-                        <td>
+                                 
+                        <td><br><span th:text="${member.name}"></span></td>
+                        <td><br><span th:text="${member.heroClass}"></span></td>
+                        <td><br><span th:text="${member.experience}"></span></td>
+                        <td><br>
                             <button type="button" class="btn btn-danger btn-sm" th:data-id="${member.id}" onclick="">
                                 Hire
                             </button>
@@ -51,9 +56,12 @@
                 </table>
             </div>
             <div class="listfooter"></div>
-
         </div>
     </div>
+
+
+
+
 
     <!-- Login modal -->
     <div class="modal" tabindex="-1" id="loginModal">
@@ -65,8 +73,8 @@
                 <div class="text-center">
                     <form method="post" th:action="@{/login}">
                         <label for="password" class="form-label">Enter Password</label>
-                        <input type="password" name="password" class="form-control"
-                            style="width: 75%; margin: 0 auto;" required>
+                        <input type="password" name="password" class="form-control" style="width: 75%; margin: 0 auto;"
+                            required>
                         <div class="text-center mt-3 mb-2">
                             <button type="submit" class="loginbtn btn btn-primary">Login</button>
                         </div>
@@ -76,12 +84,14 @@
         </div>
     </div>
 
-            <!-- Login knapp -->
-            <div class="login-button-container">
-                <button type="button" class="loginbtn btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#loginModal">
-                    Login
-                </button>
-            </div>
+    <!-- Login knapp -->
+    <div class="login-button-container">
+        <button type="button" class="loginbtn btn btn-primary btn-sm" data-bs-toggle="modal"
+            data-bs-target="#loginModal">
+            Login
+        </button>
+    </div>
 
 </body>
+
 </html>

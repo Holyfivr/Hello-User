@@ -12,12 +12,14 @@ import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 import jakarta.servlet.http.HttpSession;
 
-/**
- * LoginController
- *
- * Hanterar enkel inloggning mot Firebase.
- * Vid lyckad inloggning sparas idToken i både session och localStorage (via JS).
- */
+
+  
+ 
+  // Hanterar enkel inloggning mot Firebase.
+ // Vid lyckad inloggning sparas idToken i både session och localStorage (via JS).
+ 
+
+ 
 @Controller
 public class LoginController {
 

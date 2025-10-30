@@ -4,12 +4,11 @@ body {
     margin: 0 !important;
     padding: 0 !important;
     overflow: hidden !important;
-    /* Ingen scroll på hela sidan (med undantag för listan, längre ner)*/
 
     font-family: im-fell-english-regular, serif !important;
     color: #2b1c0f !important;
 
-    background: url("/stone_wall2.png") !important;
+    background: url("/stone_wall.png") !important;
     background-size: cover !important;
 
 }
@@ -23,7 +22,7 @@ body {
     --accent-color: #3d2f1d;
 }
 
-/* sidebar font design */
+/* sidebar text design */
 .quicksand-nav-bold {
     font-weight: 600 !important;
     font-size: 1.1rem !important;
@@ -42,22 +41,21 @@ body {
 .sidebar {
     display: flex !important;
     position: fixed !important;
-    top: 0 !important;
+    top: -0.6rem !important;
     left: 0 !important;
-    height: 2.5rem !important;
+    height: 3.5rem !important;
     width: 14rem !important;
-    background: #42331d !important;
     z-index: 100 !important;
     border-radius: 0 0 10px 0 !important;
-    box-shadow: 2px 2px 6px var(--primary-color) !important;
     transition: all 0.4s ease !important;
+    background: url("/sign.png") no-repeat !important;
+    background-size: 100% 100% !important;
 }
 
 .sidebar-open {
     flex-direction: row !important;
-    height: 2.5rem !important;
+    height: 3.5rem !important;
     width: 27rem !important;
-    box-shadow: 4px 4px 12px var(--primary-color) !important;
 }
 
 .sidebar-title {
@@ -77,7 +75,7 @@ body {
     display: flex !important;
     flex-direction: row !important;
     position: absolute !important;
-    top: 0.4rem !important;
+    top: 1rem !important;
     right: 1rem !important;
     opacity: 0 !important;
     transform: translateX(-10px) !important;
@@ -90,6 +88,7 @@ body {
     opacity: 1 !important;
     transform: translateX(0) !important;
     pointer-events: auto !important;
+    text-align: center !important;
 }
 
 .sidebar-link {
@@ -99,16 +98,21 @@ body {
     margin-left: 0.4rem !important;
     font-weight: 600 !important;
     transition: color 0.3s ease !important;
+    background: url(sign.png) no-repeat !important;
+    background-size: 100% 100% !important;
+    padding: 5px !important;
 }
 
 .sidebar-link:hover {
-    color: #ffe8c2 !important;
+    color: #000000 !important;
+    background: url(sign_hover.png) no-repeat !important;
+    background-size: 100% 100% !important;
 }
 
 /* knapp för att toggla sidebar */
 .toggle-btn {
     position: absolute !important;
-    top: -1.35rem !important;
+    top: -0.7rem !important;
     left: 11.5rem !important;
     background: transparent !important;
     border: none !important;
@@ -148,30 +152,16 @@ body {
     overflow: hidden !important;
 }
 
-.listcontainer {
-
-    border-radius: 10px !important;
-    width: 80rem !important;
-    min-width: 80rem !important;
-    max-width: 80rem !important;
-    max-height: 95% !important;
-    padding: 1rem 1.5rem !important;
-    display: flex !important;
-    flex-direction: column !important;
-    overflow: hidden !important;
-}
 
 .adminheader {
-    width: fit-content !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    margin-bottom: 0.6rem !important;
-    padding: 0 0.25rem !important;
+
+    display: block !important; 
     flex-shrink: 0 !important;
     margin: 0 auto !important;
-    margin-top: -1rem !important;
-
+    z-index: 100 !important;
+    width: fit-content !important;
+    margin-top: -7rem !important;
+    padding-bottom: 2px !important;
 }
 
 .add-member-form {
@@ -195,7 +185,6 @@ body {
 }
 
 .logout-form .btn {
-    background-color: #b0a18f !important;
     border: none !important;
     color: #fff !important;
 }
@@ -205,12 +194,36 @@ body {
 }
 
 
+
+.listcontainer {
+
+    border-radius: 10px !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    max-height: 95% !important;
+    padding: 3rem 1rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+
+.listnotice {
+    height: 90% !important;
+    width: 100% !important;
+    color: #000000 !important;
+    overflow: scroll !important;
+    
+   
+}
+
 .listheader {
     background: url("/scroll_top.png") no-repeat !important;
-    background-size: 100% 100% !important;
     background-position: center center !important;
-    width: 70% !important;
-    height: 4rem !important;
+    background-size: 100% 100% !important;
+    width: 90% !important;
+    height: 9rem !important;
     table-layout: fixed !important;
     text-align: center !important;
     font-weight: bold !important;
@@ -225,12 +238,30 @@ body {
     font-size: 1rem !important;
 }
 
+.listfooter {
+    background: url("/scroll_bottom.png") no-repeat !important;
+    background-position: center center !important;
+    background-size: 100% 100% !important;
+    width: 90% !important;
+    height: 6rem !important;
+    margin: 0 auto !important;
+    flex-shrink: 0 !important;
+    z-index: 2 !important;
+    margin-top: -1rem !important;
+    margin-bottom: 1rem !important;
+}
+
+
+
 .innercontainer {
 
     flex: 1 1 auto !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
-    margin-top: -1rem !important;
+    margin-top: -2.5rem !important;
+    height: 100% !important;
+    overflow: scroll !important;
+    
 
 }
 
@@ -243,11 +274,13 @@ body {
     background: url("/scroll_center.png") no-repeat center top !important;
     background-size: 95% 100% !important;
     margin: 0 auto !important;
-    width: 70% !important;
+    width: 87% !important;
     table-layout: fixed !important;
     border-collapse: collapse !important;
     text-align: center !important;
+    
 }
+
 
 .listtable td {
     padding: 0.35rem !important;
@@ -256,8 +289,8 @@ body {
 
 /* Knappar i tabellen (bootstrap override) */
 .btn-danger {
-    background-color: rgba(134, 91, 65, 0.459) !important;
     border: none !important;
+    background-size: 100% 100% !important;
 }
 
 .btn-danger:hover {
@@ -280,32 +313,23 @@ body {
     width: 7rem !important;
 }
 
-.listfooter {
-    background: url("/scroll_bottom.png") no-repeat center bottom !important;
-    background-size: 100% 100% !important;
-    width: 70% !important;
-    height: 4rem !important;
-    margin: 0 auto !important;
-    flex-shrink: 0 !important;
-    z-index: 2 !important;
-    margin-top: -1rem !important;
-}
+
 
 .login-button-container {
 
     position: fixed !important;
-    width: 5rem !important;
-    height: 5rem !important;
-    right: 0px !important;
-    top: 1rem !important;
+    width: 8rem !important;
+    height: 8rem !important;
+    right: -3rem !important;
+    top: 0.5rem !important;
     z-index: 100;
 }
 
 .loginbtn {
-    background-color: #b0a18f !important;
+    background-size: 100% 100% !important;
     border: none !important;
-    color: #fff !important;
-
+    width: 4rem !important;
+    height: 2rem !important;
 }
 
 a {
@@ -318,10 +342,6 @@ a:hover {
 
 }
 
-.loginbtn:hover {
-    background-color: #8c7b6b !important;
-
-}
 
 .form-label {
     color: #f1f1f1 !important;
@@ -333,38 +353,35 @@ a:hover {
     height: 97% !important;
     width: 50rem !important;
     background-size: 50rem 100% !important;
-    color: #f8f9fa !important;
-    padding: 4rem 6rem !important;
+    padding: 2% 2% !important;
 
 }
 
-.welcome-body {
-
-    background: url("/stone_wall2.png") !important;
-    background-size: cover !important;
-}
 
 .notice {
     background: url("/notice.png") no-repeat center top !important;
     background-size: 100% 107% !important;
-    height: 98% !important;
+    height: 95% !important;
     width: 100% !important;
     color: #000000 !important;
     overflow: hidden !important;
 }
 
+
+
 .notice-content {
     margin: 10% !important;
     margin-top: 24% !important;
     margin-bottom: 20% !important;
-    height: 80% !important;
+    height: 70% !important;
     overflow: scroll !important;
 }
 
 .im-fell-english-regular {
-    font-family: "IM Fell English", serif;
-    font-weight: 400;
-    font-style: normal;
+    font-family: "IM Fell English", serif !important;
+    
+    font-style: normal !important;
+    font-weight: bolder !important;
 }
 
 .im-fell-english-regular-italic {
@@ -373,22 +390,24 @@ a:hover {
     font-style: italic;
 }
 
-
+.btn {
+    background: url("/sign.png") no-repeat !important;
+    background-size: 100% 100% !important;
+}
+.btn:hover {
+    background: url("/sign_hover.png") no-repeat !important;
+    background-size: 100% 100% !important;
+    transform: scale(1.05) !important;
+}
 @media (max-width: 900px) {
     .noticeboard {
         width: 99% !important;
         height: 99% !important;
         background-size: 100% 100% !important;
-        padding: 3rem 4rem !important;
+        padding: 2% 2% !important;
     }
 
-    .listcontainer {
-        width: 50rem !important;
-        min-width: 50rem !important;
-        height: 88vh !important;
-        padding: 0.75rem 1rem !important;
-    }
-
+    
     .tableheader td,
     .listtable td {
         font-size: 0.9rem !important;
@@ -418,11 +437,7 @@ a:hover {
 
 
 
-    .listcontainer {
-        width: 30rem !important;
-        min-width: 30rem !important;
-        height: 88vh !important;
-    }
+    
 }
 
 @media (max-width: 435px) {
@@ -432,36 +447,70 @@ a:hover {
         height: 7rem !important;
     }
 
+.adminheader {
 
+    display: block !important; 
+    flex-shrink: 0 !important;
+    margin: 0 auto !important;
+    z-index: 100 !important;
+    width: fit-content !important;
+    margin-top: -2rem !important;
+    padding-bottom: 2px !important;
+}
 
     .sidebar-links {
         flex-direction: column !important;
         opacity: 0 !important;
         left: 1rem !important;
-        margin: 0 auto !important;
         transform: translateY(0rem) !important;
         transition: all 0.4s ease !important;
         pointer-events: none !important;
+        margin: 0 auto !important;
+        text-align: center !important;
     }
 
     .sidebar-links-open {
         flex-direction: column !important;
         opacity: 1 !important;
-        transform: translateY(2rem) !important;
-        pointer-events: auto !important;
+        transform: translateY(1.5rem) !important;
+        pointer-events: auto !important;  
+        text-align: center !important;
+        margin: 0 auto !important;    
+          
     }
-
-
-
+    .sidebar-link {
+        margin: 0 auto !important;
+        padding-left: 1rem  !important;
+        padding-right: 1rem  !important;
+    }
 
     .listcontainer {
-        width: 30rem !important;
-        min-width: 30rem !important;
-        height: 88vh !important;
+    max-height: 105% !important;
+    min-height: 105% !important;
     }
+    .listheader td {
+        font-size: 0.8rem !important;
+    }
+    .listtable td {
+        font-size: 0.8rem !important;
+    }
+
 }
 
 @media (max-width: 300px) {
+
+
+    .login-button-container {
+    top: 2.5rem !important;
+    right: -4rem !important;   
+}
+
+.listheader {
+        height:4rem !important;
+    }
+.listfooter {
+        height:3rem !important;
+    }
     .memberform {
         width: 3.5rem !important;
     }
@@ -470,19 +519,22 @@ a:hover {
         width: 100% !important;
         border-radius: 0 !important;
     }
-
-
-
-
+    .listheader td {
+        font-size: 0.6rem !important;
+    }
+    .listtable td {
+        font-size: 0.6rem !important;
+    }
     .toggle-btn {
         left: auto !important;
         right: 0.5rem !important;
     }
-
-    .listcontainer {
-        width: 25rem !important;
-        min-width: 25rem !important;
-        height: 88vh !important;
+    .btn-danger {
+        padding: 0.2rem 0.4rem !important;
+        font-size: 0.6rem !important;
     }
-
 }
+
+
+
+

@@ -20,25 +20,15 @@
 
 </head>
 
-<body>
-    <div class="content-container">
-        <div class="listcontainer">
-            <div class="adminheader">
-                <form id="addMemberForm" method="post" th:action="@{/admin}" class="add-member-form">
-                    <input class="form-control form-control-sm memberform" type="text" name="name"
-                        placeholder="Hero name..." required>
-                    <input class="form-control form-control-sm memberform" type="text" name="heroClass"
-                        placeholder="Hero class..." required>
-                    <input class="form-control form-control-sm memberform" type="text" name="experience"
-                        placeholder="Experience..." required>
-                    <input type="hidden" name="firebaseEmail" th:value="${firebaseEmail}">
-                    <input type="hidden" name="firebasePassword" th:value="${firebasePassword}">
-                    <button type="submit" class="btn btn-primary btn-sm">Add</button>
-                </form>
 
-            </div>
-            <!-- Tabell -->
-            <table class="listheader">
+
+<body>
+    <div class="noticeboard">
+
+        <div class="listcontainer">
+  
+
+            <table class="listheader im-fell-english-regular">
                 <tr>
                     <td>Name</td>
                     <td>Class</td>
@@ -47,7 +37,7 @@
                 </tr>
             </table>
             <div class="innercontainer">
-                <table class="listtable">
+                <table class="listtable im-fell-english-regular">
                     <tr th:each="member : ${members}">
                         <td><span th:text="${member.name}"></span></td>
                         <td><span th:text="${member.heroClass}"></span></td>
@@ -65,12 +55,29 @@
         </div>
     </div>
 
-
     <div class="login-button-container">
         <form th:action="@{/logout}" method="get" class="logout-form">
             <button type="submit" id="logoutBtn" class="loginbtn btn btn-primary btn-sm">Logout</button>
         </form>
     </div>
+              <div class="adminheader">
+                <form id="addMemberForm" method="post" th:action="@{/admin}" class="add-member-form">
+                    <input class="form-control form-control-sm memberform" type="text" name="name"
+                        placeholder="Hero name..." required>
+                    <input class="form-control form-control-sm memberform" type="text" name="heroClass"
+                        placeholder="Hero class..." required>
+                    <input class="form-control form-control-sm memberform" type="text" name="experience"
+                        placeholder="Skill level..." required>
+                    <input type="hidden" name="firebaseEmail" th:value="${firebaseEmail}">
+                    <input type="hidden" name="firebasePassword" th:value="${firebasePassword}">
+                    <button type="submit" class="btn btn-primary btn-sm">Add</button>
+                </form>
+
+            </div>
+
+
+
+
 
 </body>
 
