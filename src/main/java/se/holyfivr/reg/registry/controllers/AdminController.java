@@ -21,10 +21,8 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 /**
- * Jag har enbart använt firebase med JS tidigare, vilket jag upplevde mycket
- * enklare.
- * I hindsight kanske jag kunnat använda ett smidigare alternativ för
- * databashantering.
+ * Jag har enbart använt firebase med JS tidigare, vilket jag upplevde mycket enklare.
+ * I hindsight kanske jag kunnat använda ett smidigare alternativ för databashantering.
  */
 @Controller
 public class AdminController {
@@ -40,12 +38,11 @@ public String addMember(@ModelAttribute Member member, HttpSession session) {
     String idToken = (String) session.getAttribute(ID_TOKEN);
     if (idToken == null) {
         System.err.println("User not logged in, redirecting to /login");
-        return REDIRECT_LOGIN;
+        return REDIRECT_LOGIN;                                                 // redirect om användaren inte är inloggad
     }
     LocalDateTime now = LocalDateTime.now();
     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMddHHmmss"); // Formaterar datum och tid för unikt ID
     String memberId = now.format(formatter);                                            // baserat på tidpunkt som karaktären skapades
-
     String writeUrl = DATABASE_URL + "/members/" + memberId + ".json?auth=" + idToken; // URL för att lägga till karaktär
 
     try {
@@ -54,21 +51,12 @@ public String addMember(@ModelAttribute Member member, HttpSession session) {
     } catch (RestClientException e) {
         System.err.println("Error adding member: " + e.getMessage()); 
     }
-
     return "redirect:/admin";
 }
-
-
-
-    // KANSKE TILLFÄLLIG ? GÖR SÅ LISTAN KAN VISAS ÄVEN PÅ ADMIN SIDAN TODO: TA BORT???
-    @Value("${firebase.adminEmail}")
-    private String adminEmail; // Läser in hårdkodad mail ifrån local fil som ej kan pushas till GitHub
-
-    // TODO: ta bort när testat klart
-
-    @Value("${firebase.adminPassword}")
-    private String adminPassword; // Läser in hårdkodat lösenord ifrån local fil som ej kan pushas till GitHub
-
+    @Value("${firebase.adminEmail}") // Läser in hårdkodad mail ifrån local fil som ej kan pushas till GitHub
+    private String adminEmail;      // På detta sätt slipper man slå in användare när man ska logga in
+                                   // och promptas enbart efter ett lösenord       
+                             
     @GetMapping("/admin")
 public String getAdmin(Model model, HttpSession session) { // metod för att visa admin-sidan
 
@@ -109,7 +97,7 @@ public String getAdmin(Model model, HttpSession session) { // metod för att vis
 @DeleteMapping("/admin/{id}")
 public String deleteMember(@PathVariable("id") String memberId, HttpSession session) { // metod för att ta bort medlem
 
-    String idToken = (String) session.getAttribute(ID_TOKEN);   // Hämtar token
+    String idToken = (String) session.getAttribute(ID_TOKEN);            // Hämtar token
     if (idToken == null) {                                              // redirect om användaren inte är inloggad
         System.err.println("User not logged in.");
         return REDIRECT_LOGIN;
