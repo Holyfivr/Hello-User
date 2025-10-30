@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,19 +12,25 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Kumar+One+Outline&family=MedievalSharp&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Kumar+One+Outline&family=MedievalSharp&family=Quicksand:wght@300..700&display=swap"
+        rel="stylesheet">
+    <script src="/script.js" defer></script>
 
 </head>
+
 <body>
     <div class="content-container">
         <div class="listcontainer">
-            <!-- Header ligger nu ovanpå pergamentet -->
             <div class="adminheader">
                 <form id="addMemberForm" method="post" th:action="@{/admin}" class="add-member-form">
-                    <input class="form-control form-control-sm memberform" type="text" name="name" placeholder="Hero name..." required>
-                    <input class="form-control form-control-sm memberform" type="text" name="heroClass" placeholder="Hero class..." required>
-                    <input class="form-control form-control-sm memberform" type="text" name="experience" placeholder="Experience..." required>
+                    <input class="form-control form-control-sm memberform" type="text" name="name"
+                        placeholder="Hero name..." required>
+                    <input class="form-control form-control-sm memberform" type="text" name="heroClass"
+                        placeholder="Hero class..." required>
+                    <input class="form-control form-control-sm memberform" type="text" name="experience"
+                        placeholder="Experience..." required>
                     <input type="hidden" name="firebaseEmail" th:value="${firebaseEmail}">
                     <input type="hidden" name="firebasePassword" th:value="${firebasePassword}">
                     <button type="submit" class="btn btn-primary btn-sm">Add</button>
@@ -60,10 +67,11 @@
 
 
     <div class="login-button-container">
-                        <form th:action="@{/logout}" method="get" class="logout-form">
-                    <button type="submit" class="loginbtn btn btn-primary btn-sm">Logout</button>
-                </form>
+        <form th:action="@{/logout}" method="get" class="logout-form">
+            <button type="submit" id="logoutBtn" class="loginbtn btn btn-primary btn-sm">Logout</button>
+        </form>
     </div>
 
 </body>
+
 </html>
