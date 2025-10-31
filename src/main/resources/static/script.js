@@ -4,7 +4,6 @@
 const logoutBtn = document.getElementById("logoutBtn");
 if (logoutBtn) {
   logoutBtn.addEventListener("click", (e) => {
-    //localStorage.clear();                                 // rensar tokens (TAS BORT OM HERODATA SKA SPARAS I LOCALSTORAGE - INTE BESTÄMT ÄNNU ) --- TODO
     localStorage.removeItem("isLoggedIn");                 // tar bort inloggningsstatus
     localStorage.removeItem("idToken");                   // tar bort idToken
     window.location.href = "/logout";                    // reloadar sidan för att logga ut
@@ -23,9 +22,7 @@ if (logoutBtn) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ idToken: storedToken }),
       });
-      console.log("Session restored on server.");
     } catch (e) {
-      console.error("Could not restore session:", e);
     }
   }
 })();
@@ -33,10 +30,10 @@ if (logoutBtn) {
 
 
 document.addEventListener("DOMContentLoaded", () => {
-  const loginButton = document.querySelector('[data-bs-target="#loginModal"]');
+  const loginButton = document.getElementById("loginBtn"); // Hitta login-knappen
 
   // Om användaren redan har token i localStorage
-  const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";  // Kontrollera inloggningsstatus
+  const isLoggedIn = localStorage.getItem("isLoggedIn") == "true";  // Kontrollera inloggningsstatus
   if (isLoggedIn && loginButton) {                                  // Om inloggad, ändra knapp till "Admin"
     loginButton.textContent = "Admin";
     loginButton.addEventListener("click", () => (window.location.href = "/admin")); // Gå till admin-sidan
@@ -46,17 +43,17 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // Sidebar och ikonhantering
-// ändrar ikon baserat på sidebar-status och skärmstorlek, osv...
-let btn = document.getElementById("toggleBtn");
+let toggleBtn = document.getElementById("toggleBtn");
 let sidebar = document.getElementById("sidebar");
 let sidebarLinks = document.getElementById("sidebar-links");
 
-if (btn && sidebar && sidebarLinks) {
-  btn.addEventListener("click", () => {
+// togglar sidebar, ändrar ikon baserat på sidebar-status och skärmstorlek, osv...
+if (toggleBtn && sidebar && sidebarLinks) { 
+  toggleBtn.addEventListener("click", () => {
     sidebar.classList.toggle("sidebar-open");
     sidebarLinks.classList.toggle("sidebar-links-open");
 
-    const icon = btn.querySelector(".material-symbols-outlined");
+    const icon = toggleBtn.querySelector(".material-symbols-outlined");
     const smallScreen = window.innerWidth < 400;
     const isOpen = sidebar.classList.contains("sidebar-open");
 
@@ -90,44 +87,127 @@ document.querySelectorAll(".sidebar-link").forEach((link) => {
   });
 });
 
-// Hanterar "Hire" knapp klick i medlemslistan
+
+// Hanterar "hire" knapp klick i medlemslistan
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".hirebtn").forEach((btn) => {
     btn.addEventListener("click", () => {
+      let goldCost;
       const row = btn.closest("tr");
-      document.getElementById("memberIdInput").value = btn.dataset.id;                                                      // Använder id 
-      document.getElementById("memberNameInput").value = row.querySelector(".memberName").textContent.trim();              // Hämtar namn 
-      document.getElementById("memberClassInput").value = row.querySelector(".memberClass").textContent.trim();           // Hämtar klass
-      document.getElementById("memberExperienceInput").value = row.querySelector(".memberExperience").textContent.trim();// Hämtar skillnivå 
-      document.getElementById("heroName").textContent = row.querySelector(".memberName").textContent.trim();            // Visar namn i modalen
-      console.log(document.getElementById("memberIdInput").value);
+
+      // variablarna nedan är bara uppdelade i två för att göra koden lite tydligare. 
+      // hade lika gärna kunnat skriva document.getelementbyid(blabla).value = row.blablabla.... 
+      // men tydligare vad som är vad såhär
+      const heroId = document.getElementById("memberIdInput");
+      heroId.value = btn.dataset.id;                                                      // skriver id till listan
+
+      const heroName = document.getElementById("memberNameInput")
+      heroName.value = row.querySelector(".memberName").textContent.trim();               // skrive namn till listan
+
+      const heroClass = document.getElementById("memberClassInput");
+      heroClass.value = row.querySelector(".memberClass").textContent.trim();             // skriver klass till listan
+
+      let heroSkillForList = document.getElementById("memberExperienceInput");
+      heroSkillForList.value = row.querySelector(".memberExperience").textContent.trim(); // skriver skillnivå till listan
+
+      let heroSkill = document.getElementById("heroSkill");
+      heroSkill.textContent = row.querySelector(".memberExperience").textContent.trim();  // skriver skillnivå till hire-modal
+
+
+
+
+      switch (heroSkill.textContent) {      // Justerar priset på heron beroende på skillnivå
+        case "Novice":
+          goldCost = 3;
+          break;
+        case "Apprentice":
+          goldCost = 5;
+          break;
+        case "Adept":
+          goldCost = 7;
+          break;
+        case "Expert":
+          goldCost = 9;
+          break;
+        case "Master":
+          goldCost = 12;
+          break;
+        case "Legend":
+          goldCost = 15;
+          break;
+      }
+      localStorage.setItem("missionCost", goldCost);                   // sparar kostnad i localstorage (för att användas nedanför)  
+      document.getElementById("goldCost").innerHTML = goldCost;       // skriver kostnad till hire-modal
+      document.getElementById("goldCost").style.color = "gold";
+      document.getElementById("goldCost").style.fontSizeAdjust = 1;
+
+
+
+
+
+      // jag vet inte om jag bara är korkad,
+      document.querySelectorAll(".heroName").forEach(e => {             // men jag lyckades inte få det att funka på något annat sätt
+        e.textContent = heroName.value;                                // än att göra en funktion av den här.
+        e.style.color = "cyan";
+      });
+
+
     });
   });
 });
 
 
-// Sparar vald hero i localStorage vid "Hire" knapp klick
+// Sparar vald hero, monstertyp, guldinfo, heroInfo, i localstorage
+// för att sedan användas för att modifiera existerande guld
+// och meddelande på memorial sidan
+
 document.addEventListener("DOMContentLoaded", () => {
+
   const hireButton = document.getElementById("startMission");
   if (hireButton) {
-    hireButton.addEventListener("click", () => {    
-      const heroId = document.getElementById("memberIdInput").value;
-      const heroName = document.getElementById("memberNameInput").value;
-      if (!heroId) {
+    hireButton.addEventListener("click", function (e) {
+
+      let goldOwned = Number(localStorage.getItem("goldAmount")); // hämtar guldmängd från localstorage
+      let goldCost = Number(localStorage.getItem("missionCost")); // hämtar kostnad för uppdrag från localstorage
+
+
+      if (goldOwned < goldCost) {   // om användaren inte har tillräckligt med guld
+        e.preventDefault();        // hindrar att den hoppar direkt till /adventure
+
+        const hireModal = bootstrap.Modal.getInstance(document.getElementById("hireModal")); // hämtar existerande modal för hire
+        if (hireModal) hireModal.hide();                                                    // och döljer den    
+        const deniedModal = new bootstrap.Modal(document.getElementById("deniedModal"));   // skapar ny modal för nekat uppdrag
+        deniedModal.show();                                                               // visar modal för nekat uppdrag
         return;
+
+      } else {
+
+        goldOwned -= goldCost;                                             // drar av kostnaden från ägarens guld
+        localStorage.setItem("goldAmount", goldOwned);                    // sparar nya guldmängden i localstorage
+
+        const goldDisplay = window.parent.document.querySelector(".goldValue");
+        if (goldDisplay) goldDisplay.textContent = goldOwned;                     // uppdaterar guldmängden i home.html
+
+        let heroId = document.getElementById("memberIdInput").value;
+        let heroName = document.getElementById("memberNameInput").value;
+        let heroInfo = heroName + heroId;
+        if (!heroId) {
+          return;
+        }
+
+
+
+
+        localStorage.setItem("storedAdventurer", heroInfo);  // Sparar hero i localStorage
+
+        const selectedMonster = document.getElementById("monsterPick").value;
+        if (selectedMonster) {
+          localStorage.setItem("foughtMonster", selectedMonster); // sparar valt monster i localStorage
+        }
+
+
       }
-      localStorage.setItem("storedAdventurer", heroName);
     });
   }
 });
 
-// Kollar localstorage efter döda heroes och döljer dem i listan när den laddas.
-document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll(".hirebtn").forEach((btn) => {
-    const row = btn.closest("tr");
-    const heroName = row.querySelector(".memberName").textContent.trim();
-    if (localStorage.getItem(heroName)) {
-      row.style.display = "none"; 
-    }
-  });
-});
