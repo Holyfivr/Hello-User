@@ -1,308 +1,175 @@
+/* 
+Detta blev ett väldigt stökigt css dokument. Det byggdes på och byggdes på, 
+och i slutändan tappade jag lite kontroll. Det är en del !important i dokumentet, 
+men jag har rensat bort (nästan) alla utom de som faktiskt behövs för att overrida bootstrap
+eller globala settings.
+Det kommer vara mycket !important på saker som har med modals och knappar, samt några containers,
+då de får en del från bootstrap. 
+*/
+
+
+
 html,
 body {
-    height: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: hidden !important;
-
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
     font-family: im-fell-english-regular, serif !important;
-    color: #2b1c0f !important;
-
+    color: #2b1c0f;
     background: url("/stone_wall.png") !important;
     background-size: cover !important;
-
 }
 
-/* Färgtema */
-:root {
-    --main-bg: #ffffff;
-    --secondary-bg: #f8f9fa;
-    --primary-color: #8c7b6b;
-    --secondary-color: #6c757d;
-    --accent-color: #3d2f1d;
-}
-
-/* sidebar text design */
-.quicksand-nav-bold {
-    font-weight: 600 !important;
-    font-size: 1.1rem !important;
-    text-decoration: none !important;
-    color: #f1f1f1 !important;
-    transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease !important;
-}
-
-.quicksand-nav-bold:hover {
-    color: #ffe8c2 !important;
-    transform: scale(1.01) !important;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, .3) !important;
-}
-
-/* Sidebar */
-.sidebar {
-    display: flex !important;
-    position: fixed !important;
-    top: -0.6rem !important;
-    left: 0 !important;
-    height: 3.5rem !important;
-    width: 14rem !important;
-    z-index: 100 !important;
-    border-radius: 0 0 10px 0 !important;
-    transition: all 0.4s ease !important;
-    background: url("/sign.png") no-repeat !important;
-    background-size: 100% 100% !important;
-}
-
-.sidebar-open {
-    flex-direction: row !important;
-    height: 3.5rem !important;
-    width: 27rem !important;
-}
-
-.sidebar-title {
-    position: fixed !important;
-    top: 0.4rem !important;
-    left: 1rem !important;
-    font-size: 1.2rem !important;
-    color: #f1f1f1 !important;
-    transition: all 0.3s ease !important;
-}
-
-.sidebar-title:hover {
-    color: #fff !important;
-}
-
-.sidebar-links {
-    display: flex !important;
-    flex-direction: row !important;
-    position: absolute !important;
-    top: 1rem !important;
-    right: 1rem !important;
-    opacity: 0 !important;
-    transform: translateX(-10px) !important;
-    transition: all 0.4s ease !important;
-    pointer-events: none !important;
-}
-
-.sidebar-links-open {
-    flex-direction: row !important;
-    opacity: 1 !important;
-    transform: translateX(0) !important;
-    pointer-events: auto !important;
-    text-align: center !important;
-}
-
-.sidebar-link {
-    display: flex !important;
-    color: #f1f1f1 !important;
-    text-decoration: none !important;
-    margin-left: 0.4rem !important;
-    font-weight: 600 !important;
-    transition: color 0.3s ease !important;
-    background: url(sign.png) no-repeat !important;
-    background-size: 100% 100% !important;
-    padding: 5px !important;
-}
-
-.sidebar-link:hover {
-    color: #000000 !important;
-    background: url(sign_hover.png) no-repeat !important;
-    background-size: 100% 100% !important;
-}
-
-/* knapp för att toggla sidebar */
-.toggle-btn {
-    position: absolute !important;
-    top: -0.7rem !important;
-    left: 11.5rem !important;
-    background: transparent !important;
-    border: none !important;
-    cursor: pointer !important;
-    border-radius: 10% !important;
-    z-index: 110 !important;
-    transition: transform 0.3s ease !important;
-    font-size: 3rem !important;
-    width: 1.5rem !important;
-}
-
-.toggle-btn:hover {
-    transform: scale(1.1) !important;
-}
-
-.material-symbols-outlined {
-    margin-left: -0.4rem !important;
-
-    color: #fff !important;
-    border-radius: 3px !important;
-}
-
-/* Iframe */
-#mainframe {
-    width: 100% !important;
-    height: 100% !important;
-    border: none !important;
-    z-index: 10 !important;
-}
-
-.content-container {
-    width: 100% !important;
-    height: 100% !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    overflow: hidden !important;
-}
-
-
-.adminheader {
-
-    display: block !important;
-    flex-shrink: 0 !important;
-    margin: 0 auto !important;
-    z-index: 100 !important;
-    width: fit-content !important;
-    margin-top: -7rem !important;
-    padding-bottom: 2px !important;
-}
-
-.add-member-form {
-    display: flex !important;
-    gap: 0.5rem !important;
-}
-
-.add-member-form input {
-    padding: 0.35rem 0.6rem !important;
-    border: 1px solid #a08b7a !important;
-    border-radius: 4px !important;
-}
-
-.add-member-form .btn {
-    background-color: #8c7b6b !important;
-    border: none !important;
-}
-
-.add-member-form .btn:hover {
-    background-color: #5d4c3d !important;
-}
-
-.logout-form .btn {
-    border: none !important;
-    color: #fff !important;
-}
-
-.logout-form .btn:hover {
-    background-color: #8c7b6b !important;
-}
-
-
-
-.listcontainer {
-
-    border-radius: 10px !important;
-    width: 100% !important;
-    min-width: 100% !important;
-    max-width: 100% !important;
-    max-height: 95% !important;
-    padding: 3rem 1rem !important;
-    display: flex !important;
-    flex-direction: column !important;
-    overflow: hidden !important;
-}
-
-
-.listnotice {
-    height: 90% !important;
-    width: 100% !important;
-    color: #000000 !important;
-    overflow: scroll !important;
-
-
-}
-
-.listheader {
-    background: url("/scroll_top.png") no-repeat !important;
-    background-position: center center !important;
-    background-size: 100% 100% !important;
-    width: 90% !important;
-    height: 9rem !important;
-    table-layout: fixed !important;
-    text-align: center !important;
-    font-weight: bold !important;
-    flex-shrink: 0 !important;
-    z-index: 2 !important;
-    margin: 0 auto !important;
-
-}
-
-.listheader td {
-    padding: 0.45rem !important;
-    font-size: 1rem !important;
-}
-
-.listfooter {
-    background: url("/scroll_bottom.png") no-repeat !important;
-    background-position: center center !important;
-    background-size: 100% 100% !important;
-    width: 90% !important;
-    height: 6rem !important;
-    margin: 0 auto !important;
-    flex-shrink: 0 !important;
-    z-index: 2 !important;
-    margin-top: -1rem !important;
-    margin-bottom: 1rem !important;
-}
-
-
-
-.innercontainer {
-
-    flex: 1 1 auto !important;
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-    margin-top: -2.5rem !important;
-    height: 100% !important;
-    overflow: scroll !important;
-
-
-}
-
+/* göm scrollbars */
 ::-webkit-scrollbar {
     display: none !important;
 }
 
-/* Listan med heroes */
-.listtable {
-    background: url("/scroll_center.png") no-repeat center top !important;
-    background-size: 95% 100% !important;
-    margin: 0 auto !important;
-    width: 87% !important;
-    table-layout: fixed !important;
-    text-align: center !important;
-
+/* importerat font */
+.im-fell-english-regular {
+    font-family: "IM Fell English", serif !important;
+    font-style: normal !important;
+    font-weight: bolder !important;
 }
 
 
-.listtable td {
-    padding: 0.35rem !important;
-    font-size: 0.95rem !important;
+/* Sidebar */
+.sidebar {
+    display: flex;
+    position: fixed;
+    top: -0.6rem;
+    left: 0;
+    height: 3.5rem;
+    width: 14rem;
+    z-index: 100;
+    border-radius: 0 0 10px 0;
+    transition: all 0.4s ease;
+    background: url("/sign.png") no-repeat;
+    background-size: 100% 100%;
 }
 
-/* Knappar i tabellen (bootstrap override) */
-.btn-danger {
-    border: none !important;
-    background-size: 100% 100% !important;
+/* När sidebar är öppen */
+.sidebar-open {
+    flex-direction: row;
+    height: 3.5rem;
+    width: 27rem;
 }
 
-.btn-danger:hover {
-    background-color: rgba(0, 0, 0, 0.596) !important;
+/* Sidebar titel */
+.sidebar-title {
+    position: fixed;
+    top: 0.4rem;
+    left: 1rem;
+    font-size: 1.2rem;
+    color: #f1f1f1;
+    transition: all 0.3s ease;
 }
 
-/* Modal för inloggning */
-.modal {
-    width: 20rem !important;
-    margin: 0 auto !important;
-    top: 50% !important;
-    left: 50% !important;
-    transform: translate(-50%, -50%) !important;
+/* Sidebar länk-div */
+.sidebar-links {
+    display: flex;
+    flex-direction: row;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.4s ease;
+    pointer-events: none;
+}
+
+/* länk-div när sidebar är öppen */
+.sidebar-links-open {
+    flex-direction: row;
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+    text-align: center;
+}
+
+/* Sidebar länkar */
+.sidebar-link {
+    display: flex;
+    color: #f1f1f1;
+    text-decoration: none;
+    margin-left: 0.4rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+    background: url(sign.png) no-repeat;
+    background-size: 100% 100%;
+    padding: 5px;
+}
+
+.sidebar-link:hover {
+    color: #000000 !important;
+    background: url(sign_hover.png) no-repeat;
+    background-size: 100% 100%;
+}
+
+
+/* knapp för att toggla sidebar */
+.toggle-btn {
+    position: absolute;
+    top: -0.7rem;
+    left: 11.5rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    border-radius: 10%;
+    z-index: 110;
+    transition: transform 0.3s ease;
+    font-size: 3rem;
+    width: 1.5rem;
+}
+
+.toggle-btn:hover {
+    transform: scale(1.1);
+}
+
+/* ikon i toggle-knappen (från google fonts) */
+.material-symbols-outlined {
+    margin-left: -0.4rem;
+    color: #fff;
+    border-radius: 3px;
+}
+
+/* Iframe */
+#mainframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    z-index: 10;
+}
+
+/* Admin footer (innehåller formulär för att lägga till karaktär) */
+.adminfooter {
+    margin: 0 auto;
+    z-index: 100;
+    width: fit-content;
+    margin-top: -7rem;
+    padding-bottom: 2px;
+}
+
+/* Formulär för att lägga till karaktär */
+.add-member-form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.add-member-form input {
+    padding: 0.35rem 0.6rem;
+    border: 1px solid #a08b7a;
+    border-radius: 4px;
+}
+
+.add-member-form .btn {
+    background-color: #8c7b6b;
+    border: none;
+}
+
+.add-member-form .btn:hover {
+    background-color: #5d4c3d;
 }
 
 .memberform {
@@ -313,9 +180,105 @@ body {
 }
 
 
+/* container för lista med karaktärer */
+.listcontainer {
+    border-radius: 10px;
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+    max-height: 95%;
+    padding: 3rem 1rem;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* toppen av pergamentrullen som listorna finns i*/
+.listheader {
+    background: url("/scroll_top.png") no-repeat;
+    background-position: center center;
+    background-size: 100% 100%;
+    width: 90%;
+    height: 9rem;
+    table-layout: fixed;
+    text-align: center;
+    font-weight: bold;
+    flex-shrink: 0;
+    z-index: 2;
+    margin: 0 auto;
+}
+
+.listheader td {
+    padding: 0.45rem;
+    font-size: 1rem;
+}
+
+/* botten av pergamentrullen som listorna finns i */
+.listfooter {
+    background: url("/scroll_bottom.png") no-repeat;
+    background-position: center center;
+    background-size: 100% 100%;
+    width: 90%;
+    height: 6rem;
+    margin: 0 auto;
+    flex-shrink: 0;
+    z-index: 2;
+    margin-top: -1rem;
+    margin-bottom: 1rem;
+}
+
+/* container som ligger innanför "ramen" till noticeboarden (används för att justera listans marginaler och beteende)*/
+.innercontainer {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin-top: -2.5rem;
+    height: 100%;
+    overflow: scroll;
+}
+
+
+/* Listan med heroes */
+.listtable {
+    background: url("/scroll_center.png") no-repeat center top;
+    background-size: 95% 100%;
+    margin: 0 auto;
+    width: 87%;
+    table-layout: fixed;
+    text-align: center;
+
+}
+
+.listtable td {
+    padding: 0.35rem;
+    font-size: 0.95rem;
+}
+
+
+/********************************************
+ NEDANFÖR KOMMER MASSA KNAPPAR OCH MODALS
+ DET ÄR MYCKET !IMPORTANT HÄR EFTERSOM DE 
+ ÄRVER FRÅN BOOTSTRAP OCH MÅSTE OVERRIDAS
+ *******************************************/
+.btn-danger {
+    border: none !important;
+    background-size: 100% 100%;
+}
+
+.btn-danger:hover {
+    background-color: rgba(0, 0, 0, 0.596);
+}
+
+/* design för modals som används på flera ställen (måste ha massa !important här eftersom den ärver en del från bootstrap som behöver overridas) */
+.modal {
+    width: 20rem !important;
+    margin: 0 auto !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+}
 
 .login-button-container {
-
     position: fixed !important;
     width: 8rem !important;
     height: 8rem !important;
@@ -325,18 +288,19 @@ body {
 }
 
 .fallen-button-container {
-    position: fixed !important;
-    width: 100% !important;
-    text-align: center !important;
-    bottom: 11% !important;
+    position: fixed;
+    width: 100%;
+    text-align: center;
+    bottom: 11%;
     z-index: 100;
 }
+
 .fallenbtn {
-    margin: 0 auto !important;
-    background-size: 100% 100% !important;
+    margin: 0 auto;
+    background-size: 100% 100%;
     border: none !important;
     color: #000000 !important;
-    
+
 }
 
 .loginbtn {
@@ -347,62 +311,17 @@ body {
 }
 
 a {
-    text-decoration: none !important;
-    color: #f1f1f1 !important;
+    text-decoration: none;
+    color: #6b3d00;
 }
 
 a:hover {
-    color: #6b3d00 !important;
-
+    color: #765a44;
 }
 
-
+/* bootstrap override */
 .form-label {
     color: #f1f1f1 !important;
-}
-
-.noticeboard {
-    margin: 0 auto !important;
-    background: url("/notice_board.png") no-repeat center top !important;
-    height: 97% !important;
-    width: 50rem !important;
-    background-size: 50rem 100% !important;
-    padding: 2% 2% !important;
-
-}
-
-
-.notice {
-    background: url("/notice.png") no-repeat center top !important;
-    background-size: 100% 107% !important;
-    height: 95% !important;
-    width: 80% !important;
-    color: #000000 !important;
-    overflow: hidden !important;
-    margin: 0 auto !important;
-}
-
-
-
-.notice-content {
-    margin: 10% !important;
-    margin-top: 24% !important;
-    margin-bottom: 20% !important;
-    height: 70% !important;
-    overflow: scroll !important;
-}
-
-.im-fell-english-regular {
-    font-family: "IM Fell English", serif !important;
-
-    font-style: normal !important;
-    font-weight: bolder !important;
-}
-
-.im-fell-english-regular-italic {
-    font-family: "IM Fell English", serif;
-    font-weight: 400;
-    font-style: italic;
 }
 
 .btn {
@@ -418,11 +337,10 @@ a:hover {
 
 .modal .modal-dialog .modal-content {
     border: none !important;
-    
+
 }
 
 .hire-modal {
-    
     border-radius: 10px !important;
     background-size: cover !important;
     background: url("/sign.png") no-repeat !important;
@@ -430,8 +348,42 @@ a:hover {
     color: #fff !important;
 }
 
+/********************************************
+ SLUT PÅ KNAPPAR OCH MODALS
+ *******************************************/
 
-.goldSack{
+/* noticeboard som allt sitter på*/
+.noticeboard {
+    margin: 0 auto;
+    background: url("/notice_board.png") no-repeat center top;
+    height: 97%;
+    width: 50rem;
+    background-size: 50rem 100%;
+    padding: 2% 2%;
+}
+
+/* notice som är på välkomstsidan */
+.notice {
+    background: url("/notice.png") no-repeat center top;
+    background-size: 100% 107%;
+    height: 95%;
+    width: 80%;
+    color: #000000;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+/* notice inehåll */
+.notice-content {
+    margin: 10%;
+    margin-top: 24%;
+    margin-bottom: 20%;
+    height: 70%;
+    overflow: scroll;
+}
+
+/* guldsäcken här */
+.goldSack {
     position: fixed;
     width: 5rem;
     height: 5rem;
@@ -441,23 +393,28 @@ a:hover {
     background-size: 100% 100%;
     color: rgb(247, 194, 4);
     font-weight: bold;
-    font-size: large; 
+    font-size: large;
     margin: 0 auto;
     display: flex;
     overflow: hidden;
     left: 0.1rem;
 }
 .goldValue {
-    align-items: center ;
+    align-items: center;
     margin: 0 auto;
-    box-sizing: border-box ;
+    box-sizing: border-box;
     padding-top: 2.5rem !important;
     text-shadow:
         -2px -2px black,
-         2px -2px black,
-        -2px  2px black,
-         2px  2px black;
+        2px -2px black,
+        -2px 2px black,
+        2px 2px black;
 }
+
+
+
+
+/* media queries för att hantera hur sidan ser ut på olika skärmstorlekar */
 
 @media (max-width: 900px) {
     .noticeboard {
@@ -466,16 +423,10 @@ a:hover {
         background-size: 100% 100% !important;
         padding: 2% 2% !important;
     }
-
-
     .tableheader td,
     .listtable td {
         font-size: 0.9rem !important;
     }
-
-
-
-
     .memberform {
         border-radius: 4px !important;
         width: 6rem !important;
@@ -483,32 +434,22 @@ a:hover {
 }
 
 @media (max-width: 540px) {
-
     .memberform {
         border-radius: 4px !important;
         width: 5rem !important;
     }
-
     .sidebar-open {
         width: 100% !important;
         border-radius: 0 !important;
     }
-
-
-
-
-
 }
 
 @media (max-width: 435px) {
-
     .sidebar-open {
         flex-direction: column !important;
         height: 7rem !important;
     }
-
-    .adminheader {
-
+    .adminfooter {
         display: block !important;
         flex-shrink: 0 !important;
         margin: 0 auto !important;
@@ -517,7 +458,6 @@ a:hover {
         margin-top: -2rem !important;
         padding-bottom: 2px !important;
     }
-
     .sidebar-links {
         flex-direction: column !important;
         opacity: 0 !important;
@@ -528,7 +468,6 @@ a:hover {
         margin: 0 auto !important;
         text-align: center !important;
     }
-
     .sidebar-links-open {
         flex-direction: column !important;
         opacity: 1 !important;
@@ -538,78 +477,62 @@ a:hover {
         margin: 0 auto !important;
 
     }
-
     .sidebar-link {
         margin: 0 auto !important;
         padding-left: 1rem !important;
         padding-right: 1rem !important;
     }
-
     .listcontainer {
         max-height: 105% !important;
         min-height: 105% !important;
     }
-
     .listheader td {
         font-size: 0.8rem !important;
     }
-
     .listtable td {
         font-size: 0.8rem !important;
     }
-
 }
 
 @media (max-width: 300px) {
-
-    .goldSack{
-    width: 3rem;
-    height: 3rem;
-    top: 3rem;
-    z-index: 100;
-    background: url("/gold_sack.png");
-    background-size: 100% 100%;
-}
-.goldValue {
-
-    padding-top: 1rem !important;
-
-}
+    .goldSack {
+        width: 3rem;
+        height: 3rem;
+        top: 3rem;
+        z-index: 100;
+        background: url("/gold_sack.png");
+        background-size: 100% 100%;
+    }
+    .goldValue {
+        padding-top: 1rem !important;
+    }
     .login-button-container {
         top: 2.5rem !important;
         right: -4rem !important;
     }
-
     .listheader {
         height: 4rem !important;
     }
-
     .listfooter {
         height: 3rem !important;
     }
-
     .memberform {
         width: 3.5rem !important;
     }
-
     .sidebar {
         width: 100% !important;
         border-radius: 0 !important;
     }
-
     .listheader td {
         font-size: 0.6rem !important;
     }
-
     .listtable td {
         font-size: 0.6rem !important;
     }
-
     .toggle-btn {
         left: auto !important;
         right: 0.5rem !important;
     }
-
     .btn-danger {
         padding: 0.2rem 0.4rem !important;
         font-size: 0.6rem !important;

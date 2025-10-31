@@ -73,7 +73,7 @@ document.querySelectorAll(".sidebar-link").forEach((link) => {
     sidebar.classList.remove("sidebar-open");
     sidebarLinks.classList.remove("sidebar-links-open");
 
-    const icon = btn.querySelector(".material-symbols-outlined");
+    const icon = toggleBtn.querySelector(".material-symbols-outlined");
     const smallScreen = window.innerWidth < 400;
     const isOpen = sidebar.classList.contains("sidebar-open");
 
