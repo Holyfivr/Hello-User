@@ -155,7 +155,7 @@ body {
 
 .adminheader {
 
-    display: block !important; 
+    display: block !important;
     flex-shrink: 0 !important;
     margin: 0 auto !important;
     z-index: 100 !important;
@@ -214,8 +214,8 @@ body {
     width: 100% !important;
     color: #000000 !important;
     overflow: scroll !important;
-    
-   
+
+
 }
 
 .listheader {
@@ -261,7 +261,7 @@ body {
     margin-top: -2.5rem !important;
     height: 100% !important;
     overflow: scroll !important;
-    
+
 
 }
 
@@ -276,9 +276,8 @@ body {
     margin: 0 auto !important;
     width: 87% !important;
     table-layout: fixed !important;
-    border-collapse: collapse !important;
     text-align: center !important;
-    
+
 }
 
 
@@ -325,6 +324,21 @@ body {
     z-index: 100;
 }
 
+.fallen-button-container {
+    position: fixed !important;
+    width: 100% !important;
+    text-align: center !important;
+    bottom: 11% !important;
+    z-index: 100;
+}
+.fallenbtn {
+    margin: 0 auto !important;
+    background-size: 100% 100% !important;
+    border: none !important;
+    color: #000000 !important;
+    
+}
+
 .loginbtn {
     background-size: 100% 100% !important;
     border: none !important;
@@ -362,9 +376,10 @@ a:hover {
     background: url("/notice.png") no-repeat center top !important;
     background-size: 100% 107% !important;
     height: 95% !important;
-    width: 100% !important;
+    width: 80% !important;
     color: #000000 !important;
     overflow: hidden !important;
+    margin: 0 auto !important;
 }
 
 
@@ -379,7 +394,7 @@ a:hover {
 
 .im-fell-english-regular {
     font-family: "IM Fell English", serif !important;
-    
+
     font-style: normal !important;
     font-weight: bolder !important;
 }
@@ -394,11 +409,56 @@ a:hover {
     background: url("/sign.png") no-repeat !important;
     background-size: 100% 100% !important;
 }
+
 .btn:hover {
     background: url("/sign_hover.png") no-repeat !important;
     background-size: 100% 100% !important;
     transform: scale(1.05) !important;
 }
+
+.modal .modal-dialog .modal-content {
+    border: none !important;
+    
+}
+
+.hire-modal {
+    
+    border-radius: 10px !important;
+    background-size: cover !important;
+    background: url("/sign.png") no-repeat !important;
+    background-size: 100% 100% !important;
+    color: #fff !important;
+}
+
+
+.goldSack{
+    position: fixed;
+    width: 5rem;
+    height: 5rem;
+    top: 3rem;
+    z-index: 100;
+    background: url("/gold_sack.png");
+    background-size: 100% 100%;
+    color: rgb(247, 194, 4);
+    font-weight: bold;
+    font-size: large; 
+    margin: 0 auto;
+    display: flex;
+    overflow: hidden;
+    left: 0.1rem;
+}
+.goldValue {
+    align-items: center ;
+    margin: 0 auto;
+    box-sizing: border-box ;
+    padding-top: 2.5rem !important;
+    text-shadow:
+        -2px -2px black,
+         2px -2px black,
+        -2px  2px black,
+         2px  2px black;
+}
+
 @media (max-width: 900px) {
     .noticeboard {
         width: 99% !important;
@@ -407,7 +467,7 @@ a:hover {
         padding: 2% 2% !important;
     }
 
-    
+
     .tableheader td,
     .listtable td {
         font-size: 0.9rem !important;
@@ -437,7 +497,7 @@ a:hover {
 
 
 
-    
+
 }
 
 @media (max-width: 435px) {
@@ -447,16 +507,16 @@ a:hover {
         height: 7rem !important;
     }
 
-.adminheader {
+    .adminheader {
 
-    display: block !important; 
-    flex-shrink: 0 !important;
-    margin: 0 auto !important;
-    z-index: 100 !important;
-    width: fit-content !important;
-    margin-top: -2rem !important;
-    padding-bottom: 2px !important;
-}
+        display: block !important;
+        flex-shrink: 0 !important;
+        margin: 0 auto !important;
+        z-index: 100 !important;
+        width: fit-content !important;
+        margin-top: -2rem !important;
+        padding-bottom: 2px !important;
+    }
 
     .sidebar-links {
         flex-direction: column !important;
@@ -473,24 +533,27 @@ a:hover {
         flex-direction: column !important;
         opacity: 1 !important;
         transform: translateY(1.5rem) !important;
-        pointer-events: auto !important;  
+        pointer-events: auto !important;
         text-align: center !important;
-        margin: 0 auto !important;    
-          
+        margin: 0 auto !important;
+
     }
+
     .sidebar-link {
         margin: 0 auto !important;
-        padding-left: 1rem  !important;
-        padding-right: 1rem  !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
     }
 
     .listcontainer {
-    max-height: 105% !important;
-    min-height: 105% !important;
+        max-height: 105% !important;
+        min-height: 105% !important;
     }
+
     .listheader td {
         font-size: 0.8rem !important;
     }
+
     .listtable td {
         font-size: 0.8rem !important;
     }
@@ -499,18 +562,32 @@ a:hover {
 
 @media (max-width: 300px) {
 
-
-    .login-button-container {
-    top: 2.5rem !important;
-    right: -4rem !important;   
+    .goldSack{
+    width: 3rem;
+    height: 3rem;
+    top: 3rem;
+    z-index: 100;
+    background: url("/gold_sack.png");
+    background-size: 100% 100%;
 }
+.goldValue {
 
-.listheader {
-        height:4rem !important;
+    padding-top: 1rem !important;
+
+}
+    .login-button-container {
+        top: 2.5rem !important;
+        right: -4rem !important;
     }
-.listfooter {
-        height:3rem !important;
+
+    .listheader {
+        height: 4rem !important;
     }
+
+    .listfooter {
+        height: 3rem !important;
+    }
+
     .memberform {
         width: 3.5rem !important;
     }
@@ -519,22 +596,22 @@ a:hover {
         width: 100% !important;
         border-radius: 0 !important;
     }
+
     .listheader td {
         font-size: 0.6rem !important;
     }
+
     .listtable td {
         font-size: 0.6rem !important;
     }
+
     .toggle-btn {
         left: auto !important;
         right: 0.5rem !important;
     }
+
     .btn-danger {
         padding: 0.2rem 0.4rem !important;
         font-size: 0.6rem !important;
     }
 }
-
-
-
-

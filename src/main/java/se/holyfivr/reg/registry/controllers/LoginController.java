@@ -57,7 +57,7 @@ public class LoginController {
                        "window.location.href='/admin';</script>";
             }
         } catch (RestClientException e) {
-            System.err.println("Login error: " + e.getMessage());
+            System.err.println(e.getStackTrace());
         }
 
         return "<script>alert('Wrong password');window.location.href='/list';</script>"; // felmeddelande och redirect vid misslyckad inloggning. förhindrar redirect loop

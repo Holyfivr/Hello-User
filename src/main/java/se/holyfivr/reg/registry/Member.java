@@ -1,6 +1,6 @@
 package se.holyfivr.reg.registry;
 
-// Modellklass för medlem
+// klass för medlem
 
 public class Member {
 
@@ -15,7 +15,7 @@ public class Member {
         this.experience = experience;
         this.id = id;
     }
-
+    
     public String getExperience() {
         return experience;
     }
@@ -47,5 +47,6 @@ public class Member {
     public void setId(String id) {
         this.id = id;
     }
+
 
 }

@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en" xmlns="http://www.thymeleaf.org">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,10 +38,10 @@
             <div class="innercontainer">
                 <table class="listtable im-fell-english-regular">
                     <tr th:each="member : ${members}">
-                        <td><span th:text="${member.name}"></span></td>
-                        <td><span th:text="${member.heroClass}"></span></td>
-                        <td><span th:text="${member.experience}"></span></td>
-                        <td>
+                        <td><br><span th:text="${member.name}"></span></td>
+                        <td><br><span th:text="${member.heroClass}"></span></td>
+                        <td><br><span th:text="${member.experience}"></span></td>
+                        <td><br>
                             <form th:action="@{/admin/{id}(id=${member.id})}" method="post">
                                 <input type="hidden" name="_method" value="delete">
                                 <button type="submit" class="btn btn-danger btn-sm">Remove</button>

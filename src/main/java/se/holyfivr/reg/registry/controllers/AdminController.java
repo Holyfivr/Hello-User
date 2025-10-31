@@ -38,7 +38,6 @@ public class AdminController {
 public String addMember(@ModelAttribute Member member, HttpSession session) {
     String idToken = (String) session.getAttribute(ID_TOKEN);
     if (idToken == null) {
-        System.err.println("User not logged in, redirecting to /login");
         return REDIRECT_LOGIN;                                                 // redirect om användaren inte är inloggad
     }
     LocalDateTime now = LocalDateTime.now();
@@ -48,9 +47,8 @@ public String addMember(@ModelAttribute Member member, HttpSession session) {
 
     try {
         HTTP.put(writeUrl, member);                                                 // Skickar put till Firebase
-        System.out.println("Added member: " + member.getName()); //bara för debug
     } catch (RestClientException e) {
-        System.err.println("Error adding member: " + e.getMessage()); 
+        System.err.println(e.getStackTrace()); 
     }
     return "redirect:/admin";
 }
@@ -63,7 +61,6 @@ public String getAdmin(Model model, HttpSession session) { // metod för att vis
 
     String idToken = (String) session.getAttribute(ID_TOKEN); // Hämtar idToken från sessionen
     if (idToken == null) {
-        System.err.println("Access denied: not logged in"); // Kollar om användaren är inloggad
         return REDIRECT_LOGIN;
     }
 
@@ -87,7 +84,7 @@ public String getAdmin(Model model, HttpSession session) { // metod för att vis
             }
         }
     } catch (Exception e) {
-        System.err.println("Error reading members: " + e.getMessage());
+        System.err.println(e.getStackTrace());
     }
 
     model.addAttribute("members", membersList);
@@ -100,7 +97,6 @@ public String deleteMember(@PathVariable("id") String memberId, HttpSession sess
 
     String idToken = (String) session.getAttribute(ID_TOKEN);            // Hämtar token
     if (idToken == null) {                                              // redirect om användaren inte är inloggad
-        System.err.println("User not logged in.");
         return REDIRECT_LOGIN;
     }
 
@@ -109,7 +105,7 @@ public String deleteMember(@PathVariable("id") String memberId, HttpSession sess
     try {
         HTTP.delete(deleteUrl);        // Skickar deleteförfrågan till Firebase
     } catch (RestClientException e) {
-        System.err.println("Error deleting member: " + e.getMessage());
+        System.err.println(e.getStackTrace());
     }
 
     return "redirect:/admin";
