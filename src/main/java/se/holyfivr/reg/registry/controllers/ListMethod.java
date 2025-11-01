@@ -3,7 +3,6 @@ package se.holyfivr.reg.registry.controllers;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.client.RestTemplate;
 import se.holyfivr.reg.registry.Member;
 
@@ -17,9 +16,6 @@ public class ListMethod {
     private static final String DATABASE_URL = "https://member-registry-default-rtdb.europe-west1.firebasedatabase.app/members.json";
     private static final RestTemplate HTTP = new RestTemplate();
 
-    @Value("${firebase.adminEmail}")
-    private String adminEmail; // Läser in hårdkodad mail ifrån local fil som ej kan pushas till GitHub
-    
 
     public static List<Member> list(){
         

@@ -1,7 +1,6 @@
 package se.holyfivr.reg.registry.controllers;
 
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -52,10 +51,7 @@ public String addMember(@ModelAttribute Member member, HttpSession session) {
     }
     return "redirect:/admin";
 }
-    @Value("${firebase.adminEmail}") // Läser in hårdkodad mail ifrån local fil som ej kan pushas till GitHub
-    private String adminEmail;      // På detta sätt slipper man slå in användare när man ska logga in
-                                   // och promptas enbart efter ett lösenord       
-                             
+
     @GetMapping("/admin")
 public String getAdmin(Model model, HttpSession session) { // metod för att visa admin-sidan
 
