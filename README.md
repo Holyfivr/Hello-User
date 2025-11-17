@@ -1,5 +1,4 @@
 # <center> HELLO USER!  
-### ADMIN PASSWORD: java25  (If this ever turns public, this will obviously be changed)
 
 ##  What is this?
 
