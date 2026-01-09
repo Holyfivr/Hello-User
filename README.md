@@ -75,6 +75,28 @@ Login is handled through Firebase Authentication, and the session is stored so y
 - Firebase Realtime Database for hero data
 - Browser localStorage for gold tracking and fallen hero status
 
+<hr>
+
+## <center>Preview</center>
+
+| Home page | Roster of champions |
+|:---:|:---:|
+| ![Open Ruleset](/preview/home.png) | ![Create Backup](/preview/roster.png) |
+
+| Admin page | Send on mission |
+|:---:|:---:|
+| ![Edit Characters](/preview/admin.png) | ![Edit All Characters](/preview/mission.png) |
+
+| Defeat screen | Win screen |
+|:---:|:---:|
+| ![Edit Items](/preview/defeat.png) | ![Edit All Items](/preview/win.png) |
+
+| Memorial  | 
+|:---:|
+| ![Save Ruleset](/preview/memorial.png) |
+<hr>
+
+
 
 ## Running the project
 
